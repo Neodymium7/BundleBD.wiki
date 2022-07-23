@@ -2,7 +2,7 @@
 
 ### Home
 
-### [Getting Started](#getting-started-1)
+### [Getting Started](Getting-Started)
 
 -   [Installation](#installation)
 -   [Basics](#basics)
