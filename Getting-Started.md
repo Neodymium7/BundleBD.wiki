@@ -1,6 +1,4 @@
-# Basics
-
-## Installation
+# Installation
 
 To install BundleBD, simply create a new folder, open it in [VSCode](https://code.visualstudio.com/) or your preferred editor/terminal, and run:
 
@@ -8,9 +6,11 @@ To install BundleBD, simply create a new folder, open it in [VSCode](https://cod
 npm i bundlebd -D
 ```
 
-## Basic Usage
+# Basics
 
 First make sure you read the BetterDiscord Plugin Docs (Coming Soon) and know at least the basics of making plugins.
+
+## Basic Usage
 
 By default, the bundler will look in the `src` directory for the plugin's files. Create a new `src` folder, and inside of it create an `index.js` file, exporting a simple BetterDiscord Plugin without the meta. For example:
 
