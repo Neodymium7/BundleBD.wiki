@@ -8,7 +8,7 @@ The BundleBD package includes some built in modules for commonly needed function
 import Settings from "bundlebd/settings";
 ```
 
-## `Settings.setDefaults()`
+### `Settings.setDefaults()`
 
 Sets the default settings. Should be run on plugin start if desired. Takes an object of default settings as a parameter.
 
@@ -16,7 +16,7 @@ Sets the default settings. Should be run on plugin start if desired. Takes an ob
 static setDefaults(settings: Record<string, any>): void
 ```
 
-## `Settings.get()`
+### `Settings.get()`
 
 Gets the value of a setting, or a value set by [Settings.setDefaults](#settingssetdefaults) if the setting does not exist. Takes as parameters the key of the setting, and optionally a default value, which will override a default value set by [Settings.setDefaults](#settingssetdefaults) (Useful if setDefaults is never used). Returns the value of the setting.
 
@@ -24,7 +24,7 @@ Gets the value of a setting, or a value set by [Settings.setDefaults](#settingss
 static get(key: string, defaultValue?: any): any
 ```
 
-## `Settings.set()`
+### `Settings.set()`
 
 Sets and saves the value of a setting. Takes the key of the setting and the new value as parameters.
 
@@ -32,7 +32,7 @@ Sets and saves the value of a setting. Takes the key of the setting and the new 
 static set(key: string, value: any): void
 ```
 
-## `Settings.addListener()`
+### `Settings.addListener()`
 
 Adds a listener that runs when a setting is changed. Takes a callback function with optional key and value arguments (for the key of the changed setting and its new value) to run when a setting is changed. Returns a function to remove the listener.
 
@@ -40,7 +40,7 @@ Adds a listener that runs when a setting is changed. Takes a callback function w
 static addListener(callback: (key?: string, value?: any) => void): () => void
 ```
 
-## `Settings.clearListeners()`
+### `Settings.clearListeners()`
 
 Removes all listeners. Used for cleanup from [Settings.addListener](#settingsaddlistener). Should be run at plugin stop if any listeners were added and not removed.
 
@@ -48,7 +48,7 @@ Removes all listeners. Used for cleanup from [Settings.addListener](#settingsadd
 static clearListeners(): void
 ```
 
-## `Settings.useSettingState()`
+### `Settings.useSettingState()`
 
 A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets a setting as a stateful variable. Takes the same parameters as [Settings.get](#settingsget).
 
@@ -116,7 +116,7 @@ export default function MyComponent(props) {
 import Strings from "bundlebd/strings";
 ```
 
-## `Strings.setDefaultLocale()`
+### `Strings.setDefaultLocale()`
 
 Sets the locale used as the fallback when strings for Discord's selected locale are not defined (defaults to `en-US` when setDefaultLocale is not used). Takes a code for one of Discord's supported locales as a parameter.
 
@@ -124,7 +124,7 @@ Sets the locale used as the fallback when strings for Discord's selected locale 
 static setDefaultLocale(locale: string): void
 ```
 
-## `Strings.initialize()`
+### `Strings.initialize()`
 
 Initializes [Strings](#strings) with the given locales object. Should be run on plugin start. Takes as a parameter an object containing an object of strings for each locale.
 
@@ -132,7 +132,7 @@ Initializes [Strings](#strings) with the given locales object. Should be run on 
 static initialize(locales: { [locale: string]: Record<string, string> }): void
 ```
 
-## `Strings.get()`
+### `Strings.get()`
 
 Gets a string from Discord's selected locale (or default locale set by [Strings.setDefaultLocale](#stringssetdefaultlocale) if the string is not defined). Takes as a parameter the key of the desired string and returns the string.
 
@@ -140,7 +140,7 @@ Gets a string from Discord's selected locale (or default locale set by [Strings.
 static get(key: string): string
 ```
 
-## `Strings.unsubscribe()`
+### `Strings.unsubscribe()`
 
 Unsubscribes from Discord's locale changes. Used to clean up from [Strings.initialize](#stringsinitialize). Should be run on plugin stop.
 
@@ -233,7 +233,7 @@ export default class Plugin {
 import Styles from "bundlebd/styles";
 ```
 
-## `Styles.inject()`
+### `Styles.inject()`
 
 Injects styles from all imported stylesheets. Should be run on plugin start.
 
@@ -241,7 +241,7 @@ Injects styles from all imported stylesheets. Should be run on plugin start.
 static inject(): void
 ```
 
-## `Styles.add()`
+### `Styles.add()`
 
 Adds and injects a string of CSS. Useful for adding styles dynamically or styles not included in imported stylesheets. Should be run after [Styles.inject](#stylesinject). Takes a string of CSS to add.
 
@@ -249,7 +249,7 @@ Adds and injects a string of CSS. Useful for adding styles dynamically or styles
 static add(css: string): void
 ```
 
-## `Styles.remove()`
+### `Styles.remove()`
 
 Removes a string of CSS that was added with [Styles.add](#stylesadd). Takes as a parameter the string of CSS to remove.
 
@@ -257,7 +257,7 @@ Removes a string of CSS that was added with [Styles.add](#stylesadd). Takes as a
 static remove(css: string): void
 ```
 
-## `Styles.clear()`
+### `Styles.clear()`
 
 Clears all CSS and stylesheets that were previously injected. Should be run on plugin stop.
 
