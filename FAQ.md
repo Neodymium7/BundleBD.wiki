@@ -1,4 +1,4 @@
-# 1. What?! Another Discord plugin bundler/builder/transpiler? Aren't there a few of those already?
+## 1. What?! Another Discord plugin bundler/builder/transpiler? Aren't there a few of those already?
 
 ### Well, there's a few reasons I decided to make a new one...
 
@@ -6,7 +6,7 @@ First, none of the others really worked perfectly and exactly the way I wanted t
 
 I was just kind of bored and wanted something useful to make ¯\\\_(ツ)\_/¯. I was working on some kind of Webpack configuration for my own plugin development, so I decided to put the work into making it a hopefully easy to use public package. Even if BundleBD isn't the most feature-rich or well optimized Discord plugin bundler on the market, the experience from making a real package (for the first time for me) and utilizing some of the skills I've learned in the past was definitely worth all the effort. And maybe over time it will be able to grow into something better.
 
-# 2. Why are typings/autocomplete not working?
+## 2. Why are typings/autocomplete not working?
 
 Due to how VS Code and Typescript look for type declarations by default, BundleBD's types may not be automatically detected and used for autocomplete. There are a few solutions to this though.
 
@@ -64,10 +64,10 @@ Or, if you're already using a TSConfig file, you can add the types property to i
 
 For more information on recommended Typescript configuration, see [here](#typescript-configuration).
 
-# 3. I have a feature/change suggestion or bug to report, what should I do?
+## 3. I have a feature/change suggestion or bug to report, what should I do?
 
 Just make an issue on [Github](https://github.com/Neodymium7/BundleBD/issues), and I'll be sure to take a look at it and be happy to solve any problems or consider any requests. Make sure your issue thoroughly and clearly describes the bug or feature, and include any other info like examples, images, etc. that might be helpful.
 
-# 4. Why are there not any built-in Discord Module references?
+## 4. Why are there not any built-in Discord Module references?
 
 I didn't really think it was all that necessary. When you're making a smaller plugin, chances are you just want to find and use the modules you need yourself. When you're making a larger, more complex plugin, you'd probably be using ZLibrary and its built-in DiscordModules. If there becomes a need for it or if I get a lot of requests for it (like that many people will really be using this bundler lmao), I'll definitely put in the effort to add some.
