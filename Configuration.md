@@ -6,25 +6,25 @@ The Bundler Configuration configures the basic behavior of the bundler in a `bun
 
 ## entry
 
-A relative path to the entry folder for a plugin. This is the folder that contains a plugin's main file and [Plugin Configuration](#plugin-configuration) file. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](#plugin-name) argument passed to the command.
+A relative path to the entry folder for a plugin. This is the folder that contains a plugin's main file and [Plugin Configuration](#plugin-configuration) file. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command.
 
 **Defaults to `src`.**
 
 ## output
 
-A relative path to the folder that a bundled plugin will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](#plugin-name) argument passed to the command.
+A relative path to the folder that a bundled plugin will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command.
 
 **Defaults to `dist`.**
 
 ## filename
 
-The name of a bundled plugin file. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](#plugin-name) argument passed to the command.
+The name of a bundled plugin file. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command.
 
 **Defaults to `[plugin].plugin.js`.**
 
 ## readme
 
-Either a boolean or a relative path to the folder that a README.md file will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](#plugin-name) argument passed to the command. If given a value of `true` and not a path, the README.md file will be placed in the same folder as the bundled plugin.
+Either a boolean or a relative path to the folder that a README.md file will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command. If given a value of `true` and not a path, the README.md file will be placed in the same folder as the bundled plugin.
 
 If true or a valid output path, the bundler will look for a README.md file in the plugin's entry folder, parse it with the plugin's meta using `{{` and `}}` as delimeters, and copy the result to the given path or output folder.
 
@@ -60,7 +60,7 @@ If the value of readme was a path such as `[plugin]/readme`, the output would be
 
 ## bdPath
 
-An absolute path to BetterDiscord's main folder. This is used to copy the bundled plugin to the plugins folder when [Development Mode](#development-mode) is enabled. If you want to disable copying the bundled plugin, set this value to `none`.
+An absolute path to BetterDiscord's main folder. This is used to copy the bundled plugin to the plugins folder when [Development Mode](Command-Arguments#development-mode) is enabled. If you want to disable copying the bundled plugin, set this value to `none`.
 
 **By default, will warn the user that no bdPath is set.**
 
@@ -97,7 +97,7 @@ The plugin's metadata that will be used to generate the plugin's meta. See [here
 }
 ```
 
-### What's the difference between the meta's name property and the [Plugin Name](#plugin-name) argument?
+### What's the difference between the meta's name property and the [Plugin Name](Command-Arguments#plugin-name) argument?
 
 Usually, the meta's name is for resolving the name of the plugin inside of the plugin itself, and the Plugin Name argument is for resolving file names and paths in the Bundler Configuration.
 
@@ -117,7 +117,7 @@ The relative path from the plugin's [entry folder](#entry) to the main file of t
 
 ## zlibrary
 
-A boolean that determines whether or not to bundle the plugin with [ZeresPluginLibrary support](#zerespluginlibrary-support).
+A boolean that determines whether or not to bundle the plugin with [ZeresPluginLibrary support](Getting-Started#zerespluginlibrary-support).
 
 **_Defaults to `false`._**
 
