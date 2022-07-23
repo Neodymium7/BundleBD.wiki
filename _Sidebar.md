@@ -34,7 +34,7 @@
 
 ### [FAQ](FAQ)
 
-1.  [What?! Another Discord plugin bundler/builder/transpiler?]FAQ(#1-what-another-discord-plugin-bundlerbuildertranspiler-arent-there-a-few-of-those-already)
+1.  [What?! Another Discord plugin bundler/builder/transpiler?](FAQ#1-what-another-discord-plugin-bundlerbuildertranspiler-arent-there-a-few-of-those-already)
 2.  [Why are typings/autocomplete not working?](FAQ#2-why-are-typingsautocomplete-not-working)
 3.  [I have a feature/change suggestion or bug to report, what should I do?](FAQ#3-i-have-a-featurechange-suggestion-or-bug-to-report-what-should-i-do)
 4.  [Why are there not any built in Discord Module references?](FAQ#4-why-are-there-not-any-built-in-discord-module-references)
