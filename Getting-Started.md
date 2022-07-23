@@ -1,4 +1,4 @@
-# Getting Started
+# Basics
 
 ## Installation
 
@@ -8,11 +8,9 @@ To install BundleBD, simply create a new folder, open it in [VSCode](https://cod
 npm i bundlebd -D
 ```
 
-## Basics
+## Basic Usage
 
 First make sure you read the BetterDiscord Plugin Docs (Coming Soon) and know at least the basics of making plugins.
-
-### Usage
 
 By default, the bundler will look in the `src` directory for the plugin's files. Create a new `src` folder, and inside of it create an `index.js` file, exporting a simple BetterDiscord Plugin without the meta. For example:
 
@@ -38,7 +36,7 @@ npx bundlebd
 
 ...in the terminal to bundle the plugin. The bundler will, by default, place the bundled plugin in the `dist` folder, creating it if necessary.
 
-### Basic Configuration
+## Basic Configuration
 
 Now that you have your bundled plugin, you might want to configure it beyond the defaults. The default name _'Plugin'_ does not sound very appealing or descriptive.
 
@@ -69,7 +67,7 @@ To start, create a `config.json` file in the same folder as your plugin's main f
 
 Now when you bundle your plugin, the bundler will detect the configuration file and use its information instead of the defaults. For all configuration options, see [Plugin Configuration](#plugin-configuration).
 
-### Multiple Files/Modules
+## Multiple Files/Modules
 
 Of course, the real appeal of using a bundler is the ability to bundle multiple modules into one plugin file. To use multiple files/modules, just use Javascript's [ES module syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). As an example, let's say there are two files in the `src` folder with the following contents:
 
@@ -99,7 +97,7 @@ export function helloWorld() {
 
 Now, when the bundler sees that the plugin's main file imports from `utils.js`, it will bundle it into the plugin.
 
-## Using [Typescript](https://www.typescriptlang.org/)
+# Using [Typescript](https://www.typescriptlang.org/)
 
 Using Typescript is very simple. Just include a Typescript file in your plugin, and the bundler will automatically transpile it for you. For example, the following will result in a plugin similar to the previous example, with no additional configuration:
 
@@ -129,11 +127,11 @@ export function hello(name: string): string {
 }
 ```
 
-### Typings
+## Typings
 
 To resolve issues with typings for BdApi, Zlibrary, and BundleBD's Built-in Modules, see [here](#2-why-are-typingsautocomplete-not-working).
 
-## Using [JSX](https://reactjs.org/docs/introducing-jsx.html)
+# Using [JSX](https://reactjs.org/docs/introducing-jsx.html)
 
 Just like Typescript, JSX is very easy to use. Just include some JSX elements in your code, and the bundler will automatically transpile them into `React.createElement` calls. For example:
 
@@ -152,7 +150,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-### With Typescript
+## With Typescript
 
 Using JSX alongside Typescript is still simple, but may result in some errors.
 
@@ -182,7 +180,7 @@ import React from "react";
 
 See [Typescript Configuration](#typescript-configuration) for more recommended TSConfig options.
 
-## The meta Object
+# The meta Object
 
 Eventually, BetterDiscord will pass a plugin's meta into the plugin or its constructor for it to access its own metadata. Since this is not implemented yet, every plugin bundled with BundleBD can globally acces a `meta` object, allowing the plugin to access its own metadata. For all of the keys available on the `meta` object, see [here](#meta).
 
@@ -216,7 +214,7 @@ export default class MyAmazingPlugin {
 
 The bundler includes typings/autocomplete for the meta object. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
 
-## Using BdApi
+# Using BdApi
 
 Utilizing BdApi is just as easy as it is in a normal BetterDiscord plugin, since BdApi is still globally available:
 
@@ -235,7 +233,7 @@ export default class MyAmazingPlugin {
 
 The bundler includes typings/autocomplete for BdApi. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
 
-## Using Stylesheets
+# Using Stylesheets
 
 **_(Currently BundleBD supports CSS, [SCSS](https://sass-lang.com/guide), and [Sass](https://sass-lang.com/guide), but more CSS extension languages may be added in the future)_**
 
@@ -257,7 +255,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-### Injecting Styles
+## Injecting Styles
 
 The second step is to inject any imported stylesheets into the DOM when the plugin is started. When you import a stylesheet, it will be automatically loaded into the bundler's built-in [Styles](#styles) class, which is bundled with your plugin by default whenever you import a stylesheet. In order to inject the styles, you need to use `Styles.inject()`. Here's an example of injection in action:
 
@@ -303,11 +301,11 @@ export default class MyAmazingPlugin {
 }
 ```
 
-### Imports and URLs
+## Imports and URLs
 
 Local @imports and URLs included in imported stylesheets will be bundled with the plugin. For more information on how imports and URLs are handled, see [here](https://github.com/webpack-contrib/css-loader#readme), and for information on how local files like images will be bundled, see [Other File Types](#other-file-types).
 
-### What Are CSS Modules?
+## What Are CSS Modules?
 
 A great feature included with the bundler is the ability to use CSS modules. You might already be familiar with them, but if not, here's a quick scenario:
 
@@ -333,7 +331,7 @@ And turn it into something like this with global classes:
 
 This makes conflicts much less likely. CSS modules have many more use cases and features, but they won't be covered here. For more info see [here](https://github.com/css-modules/css-modules).
 
-### Using CSS Modules
+## Using CSS Modules
 
 Using CSS modules is very similar to using regular stylsheets:
 
@@ -389,7 +387,7 @@ import Styles from "bundlebd/styles";
 //... Rest of the Code ...
 ```
 
-### Advanced Options
+## Advanced Options
 
 The bundler has more options for using stylesheets, but they will likely be used much less than basic stylesheet and CSS module usage.
 
@@ -459,11 +457,11 @@ export default class MyAmazingPlugin {
 }
 ```
 
-### Built-in Styles Module
+## Built-in Styles Module
 
 BundleBD includes a built-in Styles module that provides utilities for injecting and clearing styles. It is not required, but reccommended to use it, especially if imported styleheets are being automatically loaded by the Styles module. For more information, see [Styles](#styles).
 
-## [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
+# [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
 
 The bundler can easily bundle plugins that use Zlibrary. All you need to do is set [zlibrary](#zlibrary) to true in your plugin's `config.json` file:
 
@@ -481,7 +479,7 @@ The bundler can easily bundle plugins that use Zlibrary. All you need to do is s
 }
 ```
 
-### Usage
+## Usage
 
 Using the library in your plugin itself is very simple as well, just import the library from `@zlibrary` and the base Plugin class from `@zlibrary/plugin` and use them as you would normally.
 
@@ -503,17 +501,17 @@ export default class MyAmazingPlugin extends Plugin {
 }
 ```
 
-### Warnings
+## Warnings
 
 When bundling, BundleBD will warn you if you import the library without setting the config option to true, or if you use the library without extending your plugin from the base Plugin class, both of which will prevent your plugin from working properly.
 
-### Typings
+## Typings
 
 BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
 
-## Other File Types
+# Other File Types
 
-### JSON Files
+## JSON Files
 
 Using JSON files is pretty simple as well. Just import the file like normal, and you can access the object stored in it:
 
@@ -544,7 +542,7 @@ export default class MyAmazingPlugin {
 
 To make sure you have type validation and autocomplete for JSON files, see [here](#typescript-configuration), and confirm you have `resolveJsonModule` set to true.
 
-### Text Files
+## Text Files
 
 Plain old text files are also supported, and can be imported as strings:
 
@@ -567,7 +565,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-### Images
+## Images
 
 PNG, JPG, and JPEG image are supported as well, and can be imported as Base64 encoded urls:
 
@@ -595,7 +593,7 @@ This behavior also appies to CSS files:
 }
 ```
 
-### SVGs
+## SVGs
 
 SVGs are treated a little differently than normal images. Importing an SVG in a Javascrript or Typescript file will, by default, give you a React Component to use with JSX:
 
