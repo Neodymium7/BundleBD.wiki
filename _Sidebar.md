@@ -1,5 +1,7 @@
 # Contents
 
+### Home
+
 ### [Getting Started](#getting-started-1)
 
 -   [Installation](#installation)
