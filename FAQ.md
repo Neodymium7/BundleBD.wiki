@@ -28,7 +28,7 @@ export default class Plugin {
 
 ### Solution 2: Importing one of the built-in modules
 
-Just like including a reference directive, you can import one of the bundler's [built-in modules](#built-in-modules-1), and Typescript will detect the bundler's types. **Don't do this if you're not actually using the imported module.**
+Just like including a reference directive, you can import one of the bundler's [built-in modules](Built-in-Modules), and Typescript will detect the bundler's types. **Don't do this if you're not actually using the imported module.**
 
 ```ts
 import Styles from "bundlebd/styles";
@@ -62,7 +62,7 @@ Using a TSConfig file requires a little extra work, but should automatically det
 
 Or, if you're already using a TSConfig file, you can add the types property to it.
 
-For more information on recommended Typescript configuration, see [here](#typescript-configuration).
+For more information on recommended Typescript configuration, see [here](Configuration#typescript-configuration).
 
 ## 3. I have a feature/change suggestion or bug to report, what should I do?
 
