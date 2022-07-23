@@ -2,7 +2,7 @@ The `bundlebd` command takes two possible arguments, but neither is required. Th
 
 # Plugin Name
 
-The first argument is the name of the plugin you want to bundle. Its main purpose is to parse the strings given in the [Bundler Configuration's](#bundler-configuration) properties. However, if the [Plugin Configuration's](#plugin-configuration) meta does not contain a name property, the plugin name argument will be used instead. The Plugin Name should not contain any spaces. Defaults to `Plugin`.
+The first argument is the name of the plugin you want to bundle. Its main purpose is to parse the strings given in the [Bundler Configuration's](Configuration#bundler-configuration) properties. However, if the [Plugin Configuration's](Configuration#plugin-configuration) meta does not contain a name property, the plugin name argument will be used instead. The Plugin Name should not contain any spaces. Defaults to `Plugin`.
 
 ## Usage
 
@@ -12,7 +12,7 @@ npx bundlebd MyAmazingPlugin
 
 # Development Mode
 
-The second argument is whether or not to enable Development Mode. Development Mode will be enabled if the command is passed the argument `--development` or `-D`. When Development Mode is enabled, the bundler will watch for changes and bundle the plugin when they occur, as well as copy the bundled plugin to BetterDiscord's plugins folder using the [Bundler Configuration's](#bundler-configuration) [bdPath](#bdpath) property. If you don't want the plugin to be copied to BetterDiscord's plugins folder, you can set [bdPath](#bdpath) to `none`.
+The second argument is whether or not to enable Development Mode. Development Mode will be enabled if the command is passed the argument `--development` or `-D`. When Development Mode is enabled, the bundler will watch for changes and bundle the plugin when they occur, as well as copy the bundled plugin to BetterDiscord's plugins folder using the [Bundler Configuration's](Configuration#bundler-configuration) [bdPath](Configuration#bdpath) property. If you don't want the plugin to be copied to BetterDiscord's plugins folder, you can set [bdPath](Configuration#bdpath) to `none`.
 
 ## Usage
 
