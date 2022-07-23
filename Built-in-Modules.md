@@ -1,4 +1,4 @@
-The BundleBD package includes some built in modules for commonly needed functionality like styles, settings, etc. **None of the modules are required or bundled with plugins by default** (except for [Styles](#styles), which is needed when the bundler automatically loads styles. If you don't want styles to be automatically loaded and the Styles module bundled, see [here](#advanced-options)). The modules can be imported and bundled just like any other file.
+The BundleBD package includes some built in modules for commonly needed functionality like styles, settings, etc. **None of the modules are required or bundled with plugins by default** (except for [`Styles`](#styles), which is needed when the bundler automatically loads styles. If you don't want styles to be automatically loaded and the Styles module bundled, see [here](Getting-Started#advanced-options)). The modules can be imported and bundled just like any other file.
 
 # Settings
 
@@ -18,7 +18,7 @@ static setDefaults(settings: Record<string, any>): void
 
 ### `Settings.get()`
 
-Gets the value of a setting, or a value set by [Settings.setDefaults](#settingssetdefaults) if the setting does not exist. Takes as parameters the key of the setting, and optionally a default value, which will override a default value set by [Settings.setDefaults](#settingssetdefaults) (Useful if setDefaults is never used). Returns the value of the setting.
+Gets the value of a setting, or a value set by [`Settings.setDefaults`](#settingssetdefaults) if the setting does not exist. Takes as parameters the key of the setting, and optionally a default value, which will override a default value set by [`Settings.setDefaults`](#settingssetdefaults) (Useful if `setDefaults` is never used). Returns the value of the setting.
 
 ```ts
 static get(key: string, defaultValue?: any): any
@@ -42,7 +42,7 @@ static addListener(callback: (key?: string, value?: any) => void): () => void
 
 ### `Settings.clearListeners()`
 
-Removes all listeners. Used for cleanup from [Settings.addListener](#settingsaddlistener). Should be run at plugin stop if any listeners were added and not removed.
+Removes all listeners. Used for cleanup from [`Settings.addListener`](#settingsaddlistener). Should be run at plugin stop if any listeners were added and not removed.
 
 ```ts
 static clearListeners(): void
@@ -50,7 +50,7 @@ static clearListeners(): void
 
 ### `Settings.useSettingState()`
 
-A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets a setting as a stateful variable. Takes the same parameters as [Settings.get](#settingsget).
+A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets a setting as a stateful variable. Takes the same parameters as [`Settings.get`](#settingsget).
 
 ```ts
 static useSettingState(key: string, defaultValue?: any): any
@@ -118,7 +118,7 @@ import Strings from "bundlebd/strings";
 
 ### `Strings.setDefaultLocale()`
 
-Sets the locale used as the fallback when strings for Discord's selected locale are not defined (defaults to `en-US` when setDefaultLocale is not used). Takes a code for one of Discord's supported locales as a parameter.
+Sets the locale used as the fallback when strings for Discord's selected locale are not defined (defaults to `en-US` when `setDefaultLocale` is not used). Takes a code for one of Discord's supported locales as a parameter.
 
 ```ts
 static setDefaultLocale(locale: string): void
@@ -126,7 +126,7 @@ static setDefaultLocale(locale: string): void
 
 ### `Strings.initialize()`
 
-Initializes [Strings](#strings) with the given locales object. Should be run on plugin start. Takes as a parameter an object containing an object of strings for each locale.
+Initializes [`Strings`](#strings) with the given locales object. Should be run on plugin start. Takes as a parameter an object containing an object of strings for each locale.
 
 ```ts
 static initialize(locales: { [locale: string]: Record<string, string> }): void
@@ -134,7 +134,7 @@ static initialize(locales: { [locale: string]: Record<string, string> }): void
 
 ### `Strings.get()`
 
-Gets a string from Discord's selected locale (or default locale set by [Strings.setDefaultLocale](#stringssetdefaultlocale) if the string is not defined). Takes as a parameter the key of the desired string and returns the string.
+Gets a string from Discord's selected locale (or default locale set by [`Strings.setDefaultLocale`](#stringssetdefaultlocale) if the string is not defined). Takes as a parameter the key of the desired string and returns the string.
 
 ```ts
 static get(key: string): string
@@ -142,7 +142,7 @@ static get(key: string): string
 
 ### `Strings.unsubscribe()`
 
-Unsubscribes from Discord's locale changes. Used to clean up from [Strings.initialize](#stringsinitialize). Should be run on plugin stop.
+Unsubscribes from Discord's locale changes. Used to clean up from [`Strings.initialize`](#stringsinitialize). Should be run on plugin stop.
 
 ```ts
 static unsubscribe(): void
@@ -243,7 +243,7 @@ static inject(): void
 
 ### `Styles.add()`
 
-Adds and injects a string of CSS. Useful for adding styles dynamically or styles not included in imported stylesheets. Should be run after [Styles.inject](#stylesinject). Takes a string of CSS to add.
+Adds and injects a string of CSS. Useful for adding styles dynamically or styles not included in imported stylesheets. Should be run after [`Styles.inject`](#stylesinject). Takes a string of CSS to add.
 
 ```ts
 static add(css: string): void
@@ -251,7 +251,7 @@ static add(css: string): void
 
 ### `Styles.remove()`
 
-Removes a string of CSS that was added with [Styles.add](#stylesadd). Takes as a parameter the string of CSS to remove.
+Removes a string of CSS that was added with [`Styles.add`](#stylesadd). Takes as a parameter the string of CSS to remove.
 
 ```ts
 static remove(css: string): void
