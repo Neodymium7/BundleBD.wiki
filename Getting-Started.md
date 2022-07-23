@@ -65,7 +65,7 @@ To start, create a `config.json` file in the same folder as your plugin's main f
 }
 ```
 
-Now when you bundle your plugin, the bundler will detect the configuration file and use its information instead of the defaults. For all configuration options, see [Plugin Configuration](#plugin-configuration).
+Now when you bundle your plugin, the bundler will detect the configuration file and use its information instead of the defaults. For all configuration options, see [Plugin Configuration](Configuration#plugin-configuration).
 
 ## Multiple Files/Modules
 
@@ -129,7 +129,7 @@ export function hello(name: string): string {
 
 ## Typings
 
-To resolve issues with typings for BdApi, Zlibrary, and BundleBD's Built-in Modules, see [here](#2-why-are-typingsautocomplete-not-working).
+To resolve issues with typings for BdApi, Zlibrary, and BundleBD's Built-in Modules, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using [JSX](https://reactjs.org/docs/introducing-jsx.html)
 
@@ -178,11 +178,11 @@ import React from "react";
 }
 ```
 
-See [Typescript Configuration](#typescript-configuration) for more recommended TSConfig options.
+See [Typescript Configuration](Configuration#typescript-configuration) for more recommended TSConfig options.
 
 # The meta Object
 
-Eventually, BetterDiscord will pass a plugin's meta into the plugin or its constructor for it to access its own metadata. Since this is not implemented yet, every plugin bundled with BundleBD can globally acces a `meta` object, allowing the plugin to access its own metadata. For all of the keys available on the `meta` object, see [here](#meta).
+Eventually, BetterDiscord will pass a plugin's meta into the plugin or its constructor for it to access its own metadata. Since this is not implemented yet, every plugin bundled with BundleBD can globally acces a `meta` object, allowing the plugin to access its own metadata. For all of the keys available on the `meta` object, see [here](Configuration#meta).
 
 ```jsonc
 // src/config.json
@@ -212,7 +212,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-The bundler includes typings/autocomplete for the meta object. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
+The bundler includes typings/autocomplete for the meta object. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using BdApi
 
@@ -231,7 +231,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-The bundler includes typings/autocomplete for BdApi. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
+The bundler includes typings/autocomplete for BdApi. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using Stylesheets
 
@@ -257,7 +257,7 @@ export default class MyAmazingPlugin {
 
 ## Injecting Styles
 
-The second step is to inject any imported stylesheets into the DOM when the plugin is started. When you import a stylesheet, it will be automatically loaded into the bundler's built-in [Styles](#styles) class, which is bundled with your plugin by default whenever you import a stylesheet. In order to inject the styles, you need to use `Styles.inject()`. Here's an example of injection in action:
+The second step is to inject any imported stylesheets into the DOM when the plugin is started. When you import a stylesheet, it will be automatically loaded into the bundler's built-in [Styles](Built-in-Modules#styles) class, which is bundled with your plugin by default whenever you import a stylesheet. In order to inject the styles, you need to use `Styles.inject()`. Here's an example of injection in action:
 
 ```js
 // src/index.js
@@ -391,7 +391,7 @@ import Styles from "bundlebd/styles";
 
 The bundler has more options for using stylesheets, but they will likely be used much less than basic stylesheet and CSS module usage.
 
-If for whatever reason you don't want an imported stylesheet or CSS module to be automatically loaded for injection, or if you don't want the built-in [Styles](#styles) class to be bundled with your plugin, you can add `/* ignoreLoad */` to the top of the stylesheet or CSS module. Since it will not be loaded, calling `Styles.inject()` will not inject the stylesheet, and you'll need to do whatever you want to with it manually.
+If for whatever reason you don't want an imported stylesheet or CSS module to be automatically loaded for injection, or if you don't want the built-in [Styles](Built-in-Modules#styles) class to be bundled with your plugin, you can add `/* ignoreLoad */` to the top of the stylesheet or CSS module. Since it will not be loaded, calling `Styles.inject()` will not inject the stylesheet, and you'll need to do whatever you want to with it manually.
 
 ```css
 /* ignoreLoad */
@@ -459,11 +459,11 @@ export default class MyAmazingPlugin {
 
 ## Built-in Styles Module
 
-BundleBD includes a built-in Styles module that provides utilities for injecting and clearing styles. It is not required, but reccommended to use it, especially if imported styleheets are being automatically loaded by the Styles module. For more information, see [Styles](#styles).
+BundleBD includes a built-in Styles module that provides utilities for injecting and clearing styles. It is not required, but reccommended to use it, especially if imported styleheets are being automatically loaded by the Styles module. For more information, see [Styles](Built-in-Modules#styles).
 
 # [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
 
-The bundler can easily bundle plugins that use Zlibrary. All you need to do is set [zlibrary](#zlibrary) to true in your plugin's `config.json` file:
+The bundler can easily bundle plugins that use Zlibrary. All you need to do is set [zlibrary](Configuration#zlibrary) to true in your plugin's `config.json` file:
 
 ```jsonc
 // src/config.json
@@ -507,7 +507,7 @@ When bundling, BundleBD will warn you if you import the library without setting 
 
 ## Typings
 
-BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected, see [here](#2-why-are-typingsautocomplete-not-working).
+BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Other File Types
 
@@ -540,7 +540,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-To make sure you have type validation and autocomplete for JSON files, see [here](#typescript-configuration), and confirm you have `resolveJsonModule` set to true.
+To make sure you have type validation and autocomplete for JSON files, see [here](Configuration#typescript-configuration), and confirm you have `resolveJsonModule` set to true.
 
 ## Text Files
 
