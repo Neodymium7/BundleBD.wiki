@@ -30,7 +30,7 @@ The name of a bundled plugin file. You can use `[plugin]` anywhere in the value 
 
 ## readme
 
-Either a boolean or a relative path to the folder that a README.md file will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command. If given a value of `true` and not a path, the README.md file will be placed in the same folder as the bundled plugin.
+Either a boolean or a relative path to the folder that a README.md file will be placed into when not in [Development Mode](Command-Arguments#development-mode). You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command. If given a value of `true` and not a path, the README.md file will be placed in the same folder as the bundled plugin.
 
 If true or a valid output path, the bundler will look for a README.md file in the plugin's entry folder, parse it with the plugin's meta using `{{` and `}}` as delimeters, and copy the result to the given path or output folder.
 
@@ -76,12 +76,12 @@ An absolute path to BetterDiscord's main folder. This is used to copy the bundle
 // bundlebd.config.json
 
 {
-    "entry": "[plugin]/src",
-    "output": "[plugin]/dist",
+	"entry": "[plugin]/src",
+	"output": "[plugin]/dist",
 	"devOutput": "builds",
-    "filename": "[plugin].plugin.js",
-    "readme": "[plugin]",
-    "bdPath": "C:/Users/Neodymium/AppData/Roaming/BetterDiscord"
+	"filename": "[plugin].plugin.js",
+	"readme": "[plugin]",
+	"bdPath": "C:/Users/Neodymium/AppData/Roaming/BetterDiscord"
 }
 ```
 
@@ -97,10 +97,10 @@ The plugin's metadata that will be used to generate the plugin's meta. See [here
 
 ```jsonc
 {
-    "name": "Plugin", // Or the command's Plugin Name argument if passed
-    "author": "Unknown",
-    "description": "Plugin bundled with BundleBD",
-    "version": "1.0.0"
+	"name": "Plugin", // Or the command's Plugin Name argument if passed
+	"author": "Unknown",
+	"description": "Plugin bundled with BundleBD",
+	"version": "1.0.0"
 }
 ```
 
@@ -134,18 +134,18 @@ A boolean that determines whether or not to bundle the plugin with [ZeresPluginL
 // MyAmazingPlugin/src/config.json (Using the entry folder from the Bundle Configuration example)
 
 {
-    "meta": {
-        "name": "MyAmazingPlugin",
-        "author": "Neodymium",
-        "description": "A plugin that does absolutely nothing",
-        "version": "1.0.0"
-    },
-    "changelog": [
-        { "title": "Added", "items": ["Added stuff"] },
-        { "title": "Fixed", "type": "fixed", "items": ["Fixed a bug", "Fixed another bug"] }
-    ],
-    "entry": "main.js",
-    "zlibrary": true
+	"meta": {
+		"name": "MyAmazingPlugin",
+		"author": "Neodymium",
+		"description": "A plugin that does absolutely nothing",
+		"version": "1.0.0"
+	},
+	"changelog": [
+		{ "title": "Added", "items": ["Added stuff"] },
+		{ "title": "Fixed", "type": "fixed", "items": ["Fixed a bug", "Fixed another bug"] }
+	],
+	"entry": "main.js",
+	"zlibrary": true
 }
 ```
 
@@ -157,12 +157,12 @@ While by no means required, configuring Typescript can solve issues with Typescr
 // tsconfig.json
 
 {
-    "compilerOptions": {
-        "types": ["node", "bundlebd"],
-        "resolveJsonModule": true,
-        "allowSyntheticDefaultImports": true,
-        "jsx": "react-jsx"
-    }
+	"compilerOptions": {
+		"types": ["node", "bundlebd"],
+		"resolveJsonModule": true,
+		"allowSyntheticDefaultImports": true,
+		"jsx": "react-jsx"
+	}
 }
 ```
 
