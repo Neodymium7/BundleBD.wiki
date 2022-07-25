@@ -16,6 +16,12 @@ A relative path to the folder that a bundled plugin will be placed into. You can
 
 **Defaults to `dist`.**
 
+## devOutput
+
+A relative path to the folder that a bundled plugin will be placed into when [Development Mode](Command-Arguments#development-mode) is enabled. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command.
+
+**Defaults to the value of [output](#output).**
+
 ## filename
 
 The name of a bundled plugin file. You can use `[plugin]` anywhere in the value to refer to a [Plugin Name](Command-Arguments#plugin-name) argument passed to the command.
@@ -72,6 +78,7 @@ An absolute path to BetterDiscord's main folder. This is used to copy the bundle
 {
     "entry": "[plugin]/src",
     "output": "[plugin]/dist",
+	"devOutput": "builds",
     "filename": "[plugin].plugin.js",
     "readme": "[plugin]",
     "bdPath": "C:/Users/Neodymium/AppData/Roaming/BetterDiscord"
