@@ -1,18 +1,8 @@
-The `bundlebd` command takes two possible arguments, but neither is required. The arguments can be given in any order.
-
-# Plugin Name
-
-The first argument is the name of the plugin you want to bundle. Its main purpose is to parse the strings given in the [Bundler Configuration's](Configuration#bundler-configuration) properties. However, if the [Plugin Configuration's](Configuration#plugin-configuration) meta does not contain a name property, the plugin name argument will be used instead. The Plugin Name should not contain any spaces. Defaults to `Plugin`.
-
-## Usage
-
-```
-npx bundlebd MyAmazingPlugin
-```
+The `bundlebd` command takes two possible arguments, but neither is usually required. The arguments can be given in any order.
 
 # Development Mode
 
-The second argument is whether or not to enable Development Mode. Development Mode will be enabled if the command is passed the argument `--development` or `-D`. When Development Mode is enabled, the bundler will watch for changes and bundle the plugin when they occur, as well as copy the bundled plugin to BetterDiscord's plugins folder using the [Bundler Configuration's](Configuration#bundler-configuration) [bdPath](Configuration#bdpath) property. If you don't want the plugin to be copied to BetterDiscord's plugins folder, you can set [bdPath](Configuration#bdpath) to `none`.
+The first argument is whether or not to enable Development Mode. Development Mode will be enabled if the command is passed the argument `--development` or `-D`. When Development Mode is enabled, the bundler will watch for changes and bundle the plugin when they occur, as well as copy the bundled plugin to BetterDiscord's plugins folder using the [Bundler Configuration's](Configuration#bundler-configuration) [bdPath](Configuration#bdpath) property. If specified, the bundled plugin will be placed into the Bundler Configuration's [devOutput](Configuration#devoutput) instead. If you don't want the plugin to be copied to BetterDiscord's plugins folder, you can set [bdPath](Configuration#bdpath) to `none`.
 
 ## Usage
 
@@ -26,7 +16,19 @@ npx bundlebd --development
 npx bundlebd -D
 ```
 
-## Usage With Plugin Name
+**_Note: --development can be replaced with -D in the above examples as well._**
+
+# Plugin
+
+The second argument is a plugin you want to bundle, which is usually the same as the name of the plugin. Its purpose is to parse the strings given in the [Bundler Configuration's](Configuration#bundler-configuration) properties, **not to configure the plugin's name.** It is required if any [Bundler Configuration](Configuration#bundler-configuration) options use `[plugin]`. The Plugin argument should not contain any whitespace, and if it does, it will be removed.
+
+## Usage
+
+```
+npx bundlebd MyAmazingPlugin
+```
+
+## Usage With Development Mode
 
 ```
 npx bundlebd MyAmazingPlugin --development
@@ -35,10 +37,12 @@ npx bundlebd MyAmazingPlugin --development
 **OR**
 
 ```
-npx bundlebd --development MyAmazingPlugin
+npx bundlebd MyAmazingPlugin -D
 ```
 
-**_Note: --development can be replaced with -D in the above examples as well._**
+### What's the difference between the Plugin Configuration meta's [name](Configuration#meta) property and the Plugin command argument?
+
+The meta's name is for resolving the name of the plugin inside of the plugin itself, such as its meta, config, and filename. On the other hand, the Plugin argument is used for resolving paths given in the [Bundler Configuration](#bundler-configuration). If a Plugin argument is given, it will usually be the same as the plugin's name, but it does not alter or configure the plugin's name in any way.
 
 # npm Scripts
 
@@ -48,30 +52,13 @@ If you don't want to type out the command every time, you can create scripts in 
 // package.json
 
 {
-    // ... Rest of your package.json file ...
+	// ... Rest of your package.json file ...
 
-    "scripts": {
-        "build": "bundlebd",
-        "dev": "bundlebd --development"
-    }
+	"scripts": {
+		"build": "bundlebd",
+		"dev": "bundlebd --development"
+	}
 }
 ```
 
-And now you can use `npm run build PluginName` and `npm run dev PluginName` instead.
-
-If you only have one plugin you want to bundle, you can also include the Plugin Name in the script:
-
-```jsonc
-// package.json
-
-{
-    // ... Rest of your package.json file ...
-
-    "scripts": {
-        "build": "bundlebd PluginName",
-        "dev": "bundlebd --development PluginName"
-    }
-}
-```
-
-Now just run `npm run build` or `npm run dev` to bundle your plugin.
+And now you can use `npm run build` and `npm run dev` instead.

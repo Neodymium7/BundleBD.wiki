@@ -18,13 +18,13 @@ By default, the bundler will look in the `src` directory for the plugin's files.
 // src/index.js
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log("Plugin started");
-    }
+	start() {
+		console.log("Plugin started");
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -38,30 +38,36 @@ npx bundlebd
 
 ## Basic Configuration
 
-Now that you have your bundled plugin, you might want to configure it beyond the defaults. The default name _'Plugin'_ does not sound very appealing or descriptive.
+Now that you have your bundled plugin, you might want to configure it beyond the defaults. The default name _'Plugin'_ doesn't sound very appealing or descriptive.
 
-Luckily, customizing the plugin's name is easy. You can provide a name argument to the command like:
+Luckily, customizing the plugin's name is easy.
 
-```
-npx bundlebd MyAmazingPlugin
-```
-
-Now our plugin has a proper name! Unfortunately, its description, version, and other meta information are less than ideal.
-
-Just like the name, configuring the other information is simple, but it requires a little bit more work.
-
-To start, create a `config.json` file in the same folder as your plugin's main file. So in our example, the file would be in `src`. In this configuration file, you can specify more information about your plugin. For example, the contents of the file might look like:
+To start, create a `config.json` file in the same folder as your plugin's main file. So in our example, the file would be in `src`. In this configuration file, you can add information to the plugin's meta, like it's name:
 
 ```jsonc
 // src/config.json
 
 {
-    "meta": {
-        "name": "MyAmazingPlugin",
-        "author": "Neodymium",
-        "description": "A plugin that does absolutely nothing",
-        "version": "1.0.0"
-    }
+	"meta": {
+		"name": "MyAmazingPlugin"
+	}
+}
+```
+
+The name in the meta will also be stripped of any whitespace and used in the bundled plugin file's name.
+
+In the `config.json` file, you can specify more information about your plugin as well. For example, the contents of the file might look like:
+
+```jsonc
+// src/config.json
+
+{
+	"meta": {
+		"name": "MyAmazingPlugin",
+		"author": "Neodymium",
+		"description": "A plugin that does absolutely nothing",
+		"version": "1.0.0"
+	}
 }
 ```
 
@@ -77,13 +83,13 @@ Of course, the real appeal of using a bundler is the ability to bundle multiple 
 import { helloWorld } from "./utils";
 
 export default class MyAmazingPlugin {
-    start() {
-        helloWorld();
-    }
+	start() {
+		helloWorld();
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -91,7 +97,7 @@ export default class MyAmazingPlugin {
 // src/utils.js
 
 export function helloWorld() {
-    console.log("Hello world!");
+	console.log("Hello world!");
 }
 ```
 
@@ -107,15 +113,15 @@ Using Typescript is very simple. Just include a Typescript file in your plugin, 
 import { hello } from "./utils";
 
 export default class MyAmazingPlugin {
-    start() {
-        let message: string;
-        message = hello("Neodymium");
-        console.log(message);
-    }
+	start() {
+		let message: string;
+		message = hello("Neodymium");
+		console.log(message);
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -123,7 +129,7 @@ export default class MyAmazingPlugin {
 // src/utils.ts
 
 export function hello(name: string): string {
-    return `Hello ${name}!`;
+	return `Hello ${name}!`;
 }
 ```
 
@@ -139,14 +145,14 @@ Just like Typescript, JSX is very easy to use. Just include some JSX elements in
 // src/index.jsx
 
 export default class MyAmazingPlugin {
-    start() {
-        const element = <div className="class">Hello World!</div>;
-        console.log(element);
-    }
+	start() {
+		const element = <div className="class">Hello World!</div>;
+		console.log(element);
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -172,9 +178,9 @@ import React from "react";
 
 ```json
 {
-    "compilerOptions": {
-        "jsx": "react-jsx"
-    }
+	"compilerOptions": {
+		"jsx": "react-jsx"
+	}
 }
 ```
 
@@ -188,12 +194,12 @@ Eventually, BetterDiscord will pass a plugin's meta into the plugin or its const
 // src/config.json
 
 {
-    "meta": {
-        "name": "MyAmazingPlugin",
-        "author": "Neodymium",
-        "description": "A plugin that does absolutely nothing",
-        "version": "1.0.0"
-    }
+	"meta": {
+		"name": "MyAmazingPlugin",
+		"author": "Neodymium",
+		"description": "A plugin that does absolutely nothing",
+		"version": "1.0.0"
+	}
 }
 ```
 
@@ -201,14 +207,14 @@ Eventually, BetterDiscord will pass a plugin's meta into the plugin or its const
 // src/index.js
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log(meta.name); // "MyAmazingPlugin"
-        console.log(meta.author); // "Neodymium"
-        console.log(meta.description); // "A plugin that does absolutely nothing"
-        console.log(meta.version); // "1.0.0"
-    }
+	start() {
+		console.log(meta.name); // "MyAmazingPlugin"
+		console.log(meta.author); // "Neodymium"
+		console.log(meta.description); // "A plugin that does absolutely nothing"
+		console.log(meta.version); // "1.0.0"
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
@@ -222,12 +228,12 @@ Utilizing BdApi is just as easy as it is in a normal BetterDiscord plugin, since
 // src/index.js
 
 export default class MyAmazingPlugin {
-    start() {
-        const UserPopoutBody = BdApi.findModule((m) => m.default?.displayName === "UserPopoutBody");
-        console.log(UserPopoutBody);
-    }
+	start() {
+		const UserPopoutBody = BdApi.findModule(m => m.default?.displayName === "UserPopoutBody");
+		console.log(UserPopoutBody);
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
@@ -245,13 +251,13 @@ As should be expected by this point, stylesheets are also easy to use, but their
 import "./index.css";
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log("Plugin started");
-    }
+	start() {
+		console.log("Plugin started");
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -267,15 +273,15 @@ import "./index.css";
 import Styles from "bundlebd/styles";
 
 export default class MyAmazingPlugin {
-    start() {
-        // Then, when the plugin is started, you can use inject() to inject the styles into Discord.
-        Styles.inject();
-        console.log("Plugin started");
-    }
+	start() {
+		// Then, when the plugin is started, you can use inject() to inject the styles into Discord.
+		Styles.inject();
+		console.log("Plugin started");
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -288,16 +294,16 @@ import "./index.css";
 import Styles from "bundlebd/styles";
 
 export default class MyAmazingPlugin {
-    start() {
-        Styles.inject();
-        console.log("Plugin started");
-    }
+	start() {
+		Styles.inject();
+		console.log("Plugin started");
+	}
 
-    stop() {
-        // Always remember to clear the styles whenever you inject!
-        Styles.clear();
-        console.log("Plugin stopped");
-    }
+	stop() {
+		// Always remember to clear the styles whenever you inject!
+		Styles.clear();
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -316,7 +322,7 @@ When importing CSS modules, the bundler will take the normal stylesheet with loc
 ```css
 /* A local class */
 .class {
-    color: red;
+	color: red;
 }
 ```
 
@@ -325,7 +331,7 @@ And turn it into something like this with global classes:
 ```css
 /* A global class that will be used in the injected stylesheet */
 .Plugin-index-class {
-    color: red;
+	color: red;
 }
 ```
 
@@ -343,7 +349,7 @@ They are automatically loaded just like normal stylesheets, and injected and cle
 /* src/index.module.css */
 
 .redText {
-    color: red;
+	color: red;
 }
 ```
 
@@ -354,17 +360,17 @@ import styleModule from "./index.module.css";
 import Styles from "bundlebd/styles";
 
 export default class MyAmazingPlugin {
-    start() {
-        Styles.inject();
-        // Now the content of the element will be red!
-        const element = <div className={styleModule.redText}>Hello World!</div>;
-        console.log("Plugin started");
-    }
+	start() {
+		Styles.inject();
+		// Now the content of the element will be red!
+		const element = <div className={styleModule.redText}>Hello World!</div>;
+		console.log("Plugin started");
+	}
 
-    stop() {
-        Styles.clear();
-        console.log("Plugin stopped");
-    }
+	stop() {
+		Styles.clear();
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -374,7 +380,7 @@ export default class MyAmazingPlugin {
 /* src/index.css */
 
 .redText {
-    color: red;
+	color: red;
 }
 ```
 
@@ -398,7 +404,7 @@ If for whatever reason you don't want an imported stylesheet or CSS module to be
 
 /* this stylesheet won't be loaded for injection automatically */
 .class {
-    color: red;
+	color: red;
 }
 ```
 
@@ -408,7 +414,7 @@ Whether loaded or not, a stylesheet will export a string containing the contents
 /* src/index.css */
 
 .class {
-    color: red;
+	color: red;
 }
 ```
 
@@ -419,14 +425,14 @@ import stylesheet from "./index.css";
 import styleModule from "./index.css?module";
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log(stylesheet); // will log '.class { color: red; }'
-        console.log(styleModule._content); // will log '.MyAmazingPlugin-index-class { color: red; }'
-    }
+	start() {
+		console.log(stylesheet); // will log '.class { color: red; }'
+		console.log(styleModule._content); // will log '.MyAmazingPlugin-index-class { color: red; }'
+	}
 
-    stop() {
-        console.log("Plugin stopped");
-    }
+	stop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -439,21 +445,21 @@ import stylesheet from "./index.css";
 import otherStyleModule from "./styles.css?module";
 
 export default class MyAmazingPlugin {
-    start() {
-        setTimeout(() => {
-            this.styles = stylesheet;
-            BdApi.injectCSS("MyAmazingPlugin", this.styles);
-        }, 1000);
+	start() {
+		setTimeout(() => {
+			this.styles = stylesheet;
+			BdApi.injectCSS("MyAmazingPlugin", this.styles);
+		}, 1000);
 
-        setTimeout(() => {
-            this.styles += otherStyleModule._content;
-            BdApi.injectCSS("MyAmazingPlugin", this.styles);
-        }, 3000);
-    }
+		setTimeout(() => {
+			this.styles += otherStyleModule._content;
+			BdApi.injectCSS("MyAmazingPlugin", this.styles);
+		}, 3000);
+	}
 
-    stop() {
-        BdApi.clearCSS("MyAmazingPlugin");
-    }
+	stop() {
+		BdApi.clearCSS("MyAmazingPlugin");
+	}
 }
 ```
 
@@ -469,13 +475,13 @@ The bundler can easily bundle plugins that use Zlibrary. All you need to do is s
 // src/config.json
 
 {
-    "meta": {
-        "name": "MyAmazingPlugin",
-        "author": "Neodymium",
-        "description": "A plugin that does absolutely nothing",
-        "version": "1.0.0"
-    },
-    "zlibrary": true
+	"meta": {
+		"name": "MyAmazingPlugin",
+		"author": "Neodymium",
+		"description": "A plugin that does absolutely nothing",
+		"version": "1.0.0"
+	},
+	"zlibrary": true
 }
 ```
 
@@ -490,14 +496,14 @@ import Plugin from "@zlibrary/plugin";
 import { DiscordModules } from "@zlibrary";
 
 export default class MyAmazingPlugin extends Plugin {
-    onStart() {
-        const UserStore = DiscordModules.UserStore;
-        console.log(UserStore.getCurrentUser());
-    }
+	onStart() {
+		const UserStore = DiscordModules.UserStore;
+		console.log(UserStore.getCurrentUser());
+	}
 
-    onStop() {
-        console.log("Plugin stopped");
-    }
+	onStop() {
+		console.log("Plugin stopped");
+	}
 }
 ```
 
@@ -519,8 +525,8 @@ Using JSON files is pretty simple as well. Just import the file like normal, and
 // src/strings.json
 
 {
-    "hello": "Hello World!",
-    "goodbye": "Bye Bye!"
+	"hello": "Hello World!",
+	"goodbye": "Bye Bye!"
 }
 ```
 
@@ -530,13 +536,13 @@ Using JSON files is pretty simple as well. Just import the file like normal, and
 import strings from "./strings.json";
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log(strings.hello); // Will log 'Hello World!'
-    }
+	start() {
+		console.log(strings.hello); // Will log 'Hello World!'
+	}
 
-    stop() {
-        console.log(strings.goodbye); // Will log 'Bye Bye!'
-    }
+	stop() {
+		console.log(strings.goodbye); // Will log 'Bye Bye!'
+	}
 }
 ```
 
@@ -547,6 +553,7 @@ To make sure you have type validation and autocomplete for JSON files, see [here
 Plain old text files are also supported, and can be imported as strings:
 
 src/message.txt:
+
 ```txt
 Hello World!
 ```
@@ -557,11 +564,11 @@ Hello World!
 import message from "./message.txt";
 
 export default class MyAmazingPlugin {
-    start() {
-        console.log(message); // Will log 'Hello World!'
-    }
+	start() {
+		console.log(message); // Will log 'Hello World!'
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
@@ -575,11 +582,11 @@ PNG, JPG, and JPEG image are supported as well, and can be imported as Base64 en
 import image from "./image.png";
 
 export default class MyAmazingPlugin {
-    start() {
-        const image = <img src={image} />;
-    }
+	start() {
+		const image = <img src={image} />;
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
@@ -589,7 +596,7 @@ This behavior also appies to CSS files:
 /* src/index.css */
 
 .class {
-    background-image: url(./image.png);
+	background-image: url(./image.png);
 }
 ```
 
@@ -603,11 +610,11 @@ SVGs are treated a little differently than normal images. Importing an SVG in a 
 import Icon from "./icon.svg";
 
 export default class MyAmazingPlugin {
-    start() {
-        const svg = <Icon width="18" height="18" />;
-    }
+	start() {
+		const svg = <Icon width="18" height="18" />;
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
@@ -619,11 +626,11 @@ If you instead want to import it as a Base64 string, you can use the `?url` reso
 import url from "./icon.svg?url";
 
 export default class MyAmazingPlugin {
-    start() {
-        const image = <img src={url} />;
-    }
+	start() {
+		const image = <img src={url} />;
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
