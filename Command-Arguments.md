@@ -22,6 +22,8 @@ npx bundlebd -D
 
 The second argument is a plugin you want to bundle, which is usually the same as the name of the plugin. Its purpose is to parse the strings given in the [Bundler Configuration's](Configuration#bundler-configuration) properties, **not to configure the plugin's name.** It is required if any [Bundler Configuration](Configuration#bundler-configuration) options use `[plugin]`. The Plugin argument should not contain any whitespace, and if it does, it will be removed.
 
+This argument, as well as using `[plugin]` in paths within the [Bundler Configuration](Configuration#bundler-configuration), is only useful if your repo/project/folder has multiple plugins. If you only have one plugin, you will likely not use it.
+
 ## Usage
 
 ```
