@@ -18,31 +18,31 @@ This one is pretty self explanatory. Adding a reference directive to the top of 
 /// <reference types="bundlebd" />
 
 export default class Plugin {
-    start() {
-        console.log("No more type issues!");
-    }
+	start() {
+		console.log("No more type issues!");
+	}
 
-    stop() {}
+	stop() {}
 }
 ```
 
-### Solution 2: Importing one of the built-in modules
+### Solution 2: Importing from BundleBD
 
-Just like including a reference directive, you can import one of the bundler's [built-in modules](Built-in-Modules), and Typescript will detect the bundler's types. **Don't do this if you're not actually using the imported module.**
+Just like including a reference directive, you can import one of the bundler's [built-in modules](Built-in-Modules) or anything from BundleBD, and Typescript will detect the bundler's types. **Don't do this if you're not actually using the imported module or item.**
 
 ```ts
-import Styles from "bundlebd/styles";
+import { Styles } from "bundlebd";
 import "./index.css";
 
 export default class Plugin {
-    start() {
-        Styles.inject();
-        console.log("No more type issues!");
-    }
+	start() {
+		Styles.inject();
+		console.log("No more type issues!");
+	}
 
-    stop() {
-        Styles.clear();
-    }
+	stop() {
+		Styles.clear();
+	}
 }
 ```
 
@@ -54,9 +54,9 @@ Using a TSConfig file requires a little extra work, but should automatically det
 // tsconfig.json
 
 {
-    "compilerOptions": {
-        "types": ["node", "bundlebd"]
-    }
+	"compilerOptions": {
+		"types": ["node", "bundlebd"]
+	}
 }
 ```
 

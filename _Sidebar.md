@@ -28,8 +28,8 @@
 
 ### [Built-in Modules](Built-in-Modules)
 
--   [Settings](Built-in-Modules#settings)
--   [Strings](Built-in-Modules#strings)
+-   [SettingsManager](Built-in-Modules#settingsmanager)
+-   [StringsManager](Built-in-Modules#stringsmanager)
 -   [Styles](Built-in-Modules#styles)
 
 ### [FAQ](FAQ)

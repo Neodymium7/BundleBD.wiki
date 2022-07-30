@@ -229,7 +229,7 @@ Utilizing BdApi is just as easy as it is in a normal BetterDiscord plugin, since
 
 export default class MyAmazingPlugin {
 	start() {
-		const UserPopoutBody = BdApi.findModule(m => m.default?.displayName === "UserPopoutBody");
+		const UserPopoutBody = BdApi.findModule((m) => m.default?.displayName === "UserPopoutBody");
 		console.log(UserPopoutBody);
 	}
 
@@ -270,7 +270,7 @@ The second step is to inject any imported stylesheets into the DOM when the plug
 
 // When the bundler sees a stylesheet is imported, it will automatically load it into the Styles class.
 import "./index.css";
-import Styles from "bundlebd/styles";
+import { Styles } from "bundlebd";
 
 export default class MyAmazingPlugin {
 	start() {
@@ -291,7 +291,7 @@ There's only one more step left, but it's crucial: cleanup. Just like you use `S
 // src/index.js
 
 import "./index.css";
-import Styles from "bundlebd/styles";
+import { Styles } from "bundlebd";
 
 export default class MyAmazingPlugin {
 	start() {
@@ -357,7 +357,7 @@ They are automatically loaded just like normal stylesheets, and injected and cle
 // src/index.jsx
 
 import styleModule from "./index.module.css";
-import Styles from "bundlebd/styles";
+import { Styles } from "bundlebd";
 
 export default class MyAmazingPlugin {
 	start() {
@@ -388,7 +388,7 @@ export default class MyAmazingPlugin {
 // src/index.jsx
 
 import styleModule from "./index.css?module";
-import Styles from "bundlebd/styles";
+import { Styles } from "bundlebd";
 
 //... Rest of the Code ...
 ```
