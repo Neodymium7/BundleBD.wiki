@@ -54,7 +54,7 @@ The Plugin Configuration configures the plugin-specific information and options 
 
 ## meta
 
-The plugin's metadata that will be used to generate the plugin's meta. See [here](https://github.com/BetterDiscord/BetterDiscord/wiki/Plugin-and-Theme-METAs#fields) for more information on each possible property.
+The plugin's metadata that will be used to generate the plugin's meta. See [here](https://docs.betterdiscord.app/plugins/introduction/structure#meta) for more information on each possible property.
 
 **Defaults to:**
 

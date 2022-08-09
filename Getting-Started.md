@@ -8,7 +8,7 @@ npm i bundlebd -D
 
 # Basics
 
-First make sure you read the BetterDiscord Plugin Docs (Coming Soon) and know at least the basics of making plugins.
+First make sure you read the [BetterDiscord Plugin Docs](https://docs.betterdiscord.app/plugins/) and know at least the basics of making plugins.
 
 ## Basic Usage
 
@@ -185,40 +185,6 @@ import React from "react";
 ```
 
 See [Typescript Configuration](Configuration#typescript-configuration) for more recommended TSConfig options.
-
-# The meta Object
-
-Eventually, BetterDiscord will pass a plugin's meta into the plugin or its constructor for it to access its own metadata. Since this is not implemented yet, every plugin bundled with BundleBD can globally acces a `meta` object, allowing the plugin to access its own metadata. For all of the keys available on the `meta` object, see [here](Configuration#meta).
-
-```jsonc
-// src/config.json
-
-{
-	"meta": {
-		"name": "MyAmazingPlugin",
-		"author": "Neodymium",
-		"description": "A plugin that does absolutely nothing",
-		"version": "1.0.0"
-	}
-}
-```
-
-```js
-// src/index.js
-
-export default class MyAmazingPlugin {
-	start() {
-		console.log(meta.name); // "MyAmazingPlugin"
-		console.log(meta.author); // "Neodymium"
-		console.log(meta.description); // "A plugin that does absolutely nothing"
-		console.log(meta.version); // "1.0.0"
-	}
-
-	stop() {}
-}
-```
-
-The bundler includes typings/autocomplete for the meta object. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using BdApi
 

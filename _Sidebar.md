@@ -8,7 +8,6 @@
 -   [Basics](Getting-Started#basics)
 -   [Using Typescript](Getting-Started#using-typescript)
 -   [Using JSX](Getting-Started#using-jsx)
--   [The meta Object](Getting-Started#the-meta-object)
 -   [Using BdApi](Getting-Started#using-bdapi)
 -   [Using Stylesheets](Getting-Started#using-stylesheets)
 -   [ZeresPluginLibrary Support](Getting-Started#zerespluginlibrary-support)
