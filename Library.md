@@ -1,6 +1,6 @@
-The BundleBD package includes some built in modules for commonly needed functionality like styles, settings, etc. **None of the modules are required or bundled with plugins by default** (except for [`Styles`](#styles), which is needed when the bundler automatically loads styles. If you don't want styles to be automatically loaded and the Styles module bundled, see [here](Getting-Started#advanced-options)). The modules can be imported and bundled just like any other file.
+The BundleBD package includes an optional library with tools for commonly needed functionality like settings, strings, etc. **None of the modules in the library are required or bundled with plugins by default.** The modules can be imported and bundled just like any other file.
 
-_Note: Even though each module is imported from the same source, BundleBD uses tree shaking to ensure that only the exports that are used in your plugin will be bundled with it._
+_Note: Even though each library module is imported from the same source, BundleBD uses tree shaking to ensure that only the exports used in your plugin will be bundled with it._
 
 # SettingsManager
 
@@ -217,82 +217,6 @@ export default class Plugin {
 
 	stop() {
 		this.Strings.unsubscribe();
-	}
-}
-```
-
-# Styles
-
-**Utilities for managing and injecting styles. Will be included by default in any plugin that automatically loads a stylesheet.**
-
-```js
-import { Styles } from "bundlebd";
-```
-
-### `Styles.inject()`
-
-Injects styles from all imported stylesheets. Should be run on plugin start.
-
-```ts
-static inject(): void
-```
-
-### `Styles.add()`
-
-Adds and injects a string of CSS. Useful for adding styles dynamically or styles not included in imported stylesheets. Should be run after [`Styles.inject`](#stylesinject). Takes a string of CSS to add.
-
-```ts
-static add(css: string): void
-```
-
-### `Styles.remove()`
-
-Removes a string of CSS that was added with [`Styles.add`](#stylesadd). Takes as a parameter the string of CSS to remove.
-
-```ts
-static remove(css: string): void
-```
-
-### `Styles.clear()`
-
-Clears all CSS and stylesheets that were previously injected. Should be run on plugin stop.
-
-```ts
-static clear(): void
-```
-
-## Example
-
-An example of the Styles module in action.
-
-```js
-import "./index.css";
-import { Styles } from "bundlebd";
-
-export default class Plugin {
-	start() {
-		// Injects all automatically loaded stylesheets (any imported stylesheets without an 'ignoreLoad' comment).
-		// In this case will inject the contents of 'index.css' (as long as it does not have 'ignoreLoad').
-		Styles.inject();
-
-		// Adds the given string along with previously injected CSS (the imported stylesheets).
-		Styles.add(".blue { color: blue; }");
-
-		const css = "div { color: red; }";
-
-		// Adds the css string along with previously injected CSS.
-		// If we kept adding different strings, all of them would be added on to the injected styles.
-		Styles.add(css);
-
-		// Removes the 'css' string that was previously added (but keeps everythig else).
-		Styles.remove(css);
-
-		// Now that we removed the 'css' string, the only styles currently injected are the contents of 'index.css' and '.blue { color: blue; }'.
-	}
-
-	stop() {
-		// Clears all injected styles.
-		Styles.clear();
 	}
 }
 ```

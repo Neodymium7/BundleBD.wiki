@@ -54,7 +54,7 @@ To start, create a `config.json` file in the same folder as your plugin's main f
 }
 ```
 
-The name in the meta will also be stripped of any whitespace and used in the bundled plugin file's name.
+The name in the meta will also be stripped of any whitespace and used as the bundled plugin's filename'.
 
 In the `config.json` file, you can specify more information about your plugin as well. For example, the contents of the file might look like:
 
@@ -135,7 +135,7 @@ export function hello(name: string): string {
 
 ## Typings
 
-To resolve issues with typings for BdApi, Zlibrary, and BundleBD's Built-in Modules, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+To resolve issues with typings for BdApi, Zlibrary, and more, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using [JSX](https://reactjs.org/docs/introducing-jsx.html)
 
@@ -188,14 +188,15 @@ See [Typescript Configuration](Configuration#typescript-configuration) for more 
 
 # Using BdApi
 
-Utilizing BdApi is just as easy as it is in a normal BetterDiscord plugin, since BdApi is still globally available:
+Utilizing functions and utilities from BdApi is easy, just import them from `betterdiscord`.
 
 ```js
 // src/index.js
+import { Webpack } from "betterdiscord";
 
 export default class MyAmazingPlugin {
 	start() {
-		const UserPopoutBody = BdApi.findModule((m) => m.default?.displayName === "UserPopoutBody");
+		const UserPopoutBody = Webpack.getModule((m) => m.default?.displayName === "UserPopoutBody");
 		console.log(UserPopoutBody);
 	}
 
@@ -203,71 +204,28 @@ export default class MyAmazingPlugin {
 }
 ```
 
-The bundler includes typings/autocomplete for BdApi. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+The bundler includes typings/autocomplete for BdApi. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using Stylesheets
 
 **_(Currently BundleBD supports CSS, [SCSS](https://sass-lang.com/guide), and [Sass](https://sass-lang.com/guide), but more CSS extension languages may be added in the future)_**
 
-As should be expected by this point, stylesheets are also easy to use, but their usage requires a few more steps. The first step is to simply import the stylesheet you want to use in your plugin. For example:
+As should be expected by this point, stylesheets are also easy to use. Importing a stylesheet will give you a string of the stylesheet's [processed](#imports-and-urls) CSS, which you can then inject like normal CSS.
 
 ```js
 // src/index.js
 
-import "./index.css";
+import styles from "./index.css";
+import { injectCSS, clearCSS } from "betterdiscord";
 
 export default class MyAmazingPlugin {
 	start() {
+		injectCSS("MyAmazingPlugin", styles);
 		console.log("Plugin started");
 	}
 
 	stop() {
-		console.log("Plugin stopped");
-	}
-}
-```
-
-## Injecting Styles
-
-The second step is to inject any imported stylesheets into the DOM when the plugin is started. When you import a stylesheet, it will be automatically loaded into the bundler's built-in [Styles](Built-in-Modules#styles) class, which is bundled with your plugin by default whenever you import a stylesheet. In order to inject the styles, you need to use `Styles.inject()`. Here's an example of injection in action:
-
-```js
-// src/index.js
-
-// When the bundler sees a stylesheet is imported, it will automatically load it into the Styles class.
-import "./index.css";
-import { Styles } from "bundlebd";
-
-export default class MyAmazingPlugin {
-	start() {
-		// Then, when the plugin is started, you can use inject() to inject the styles into Discord.
-		Styles.inject();
-		console.log("Plugin started");
-	}
-
-	stop() {
-		console.log("Plugin stopped");
-	}
-}
-```
-
-There's only one more step left, but it's crucial: cleanup. Just like you use `Styles.inject()` when your plugin starts, you need to use `Styles.clear()` when your plugin stops to remove all injected styles from Discord. Here's an example:
-
-```js
-// src/index.js
-
-import "./index.css";
-import { Styles } from "bundlebd";
-
-export default class MyAmazingPlugin {
-	start() {
-		Styles.inject();
-		console.log("Plugin started");
-	}
-
-	stop() {
-		// Always remember to clear the styles whenever you inject!
-		Styles.clear();
+		clearCSS("MyAmazingPlugin");
 		console.log("Plugin stopped");
 	}
 }
@@ -309,7 +267,7 @@ Using CSS modules is very similar to using regular stylsheets:
 
 The bundler will treat any files with the extention `.module.css`, `.module.scss`, `.module.sass`, etc. as CSS modules. Also, if you include a query string of `?module` to any normal stylesheet, it will be treated as a CSS module.
 
-They are automatically loaded just like normal stylesheets, and injected and cleared in the same way. The one difference is that instead of using hardcoded strings as class names, the CSS module will export an object with the local class names as keys to get the global class names. Here's an example to make the whole process easier to see:
+The one difference is that the imported CSS module will export an object with the local class names as keys to get the global class names. It will also export a `content` variable with a string of the processed CSS.
 
 ```css
 /* src/index.module.css */
@@ -322,19 +280,20 @@ They are automatically loaded just like normal stylesheets, and injected and cle
 ```js
 // src/index.jsx
 
-import styleModule from "./index.module.css";
-import { Styles } from "bundlebd";
+import styleModule, { content } from "./index.module.css";
+import { injectCSS, clearCSS } from "betterdiscord";
 
 export default class MyAmazingPlugin {
 	start() {
-		Styles.inject();
+		injectCSS("MyAmazingPlugin", content);
+
 		// Now the content of the element will be red!
 		const element = <div className={styleModule.redText}>Hello World!</div>;
 		console.log("Plugin started");
 	}
 
 	stop() {
-		Styles.clear();
+		clearCSS("MyAmazingPlugin");
 		console.log("Plugin stopped");
 	}
 }
@@ -353,85 +312,57 @@ export default class MyAmazingPlugin {
 ```js
 // src/index.jsx
 
-import styleModule from "./index.css?module";
-import { Styles } from "bundlebd";
+import styleModule, { content } from "./index.css?module";
+import { injectCSS, clearCSS } from "betterdiscord";
 
 //... Rest of the Code ...
 ```
 
-## Advanced Options
+## Importing Multiple Stylsheets
 
-The bundler has more options for using stylesheets, but they will likely be used much less than basic stylesheet and CSS module usage.
+Often, it will be required to import multiple stylesheets, or import stylesheets in multiple files. BundleBD has a simple tool to deal with this: the `styles` module.
 
-If for whatever reason you don't want an imported stylesheet or CSS module to be automatically loaded for injection, or if you don't want the built-in [Styles](Built-in-Modules#styles) class to be bundled with your plugin, you can add `/* ignoreLoad */` to the top of the stylesheet or CSS module. Since it will not be loaded, calling `Styles.inject()` will not inject the stylesheet, and you'll need to do whatever you want to with it manually.
+Importing from `styles` will give you a function that returns a string of all of the imported stylsheets from every file in your plugin.
 
-```css
-/* ignoreLoad */
+_(Note: If you're only using the `styles` module to inject your stylesheets, you don't need to import from the stylesheet or import `content` from the CSS module, as seen in the example.)_
 
-/* this stylesheet won't be loaded for injection automatically */
-.class {
-	color: red;
-}
-```
+```js
+// src/component.jsx
 
-Whether loaded or not, a stylesheet will export a string containing the contents of the stylesheet with imports and urls resolved. A CSS module will also export a string of the module's contents (after being processed to its global form) that can be accessed using the `_content` property.
+// There's no need to import content here, since the contents will be included when importing from styles
+import styleModule from "./component.css?module";
 
-```css
-/* src/index.css */
-
-.class {
-	color: red;
+export default function MyComponent() {
+	return <div className={styleModule.class}>Hello World</div>;
 }
 ```
 
 ```js
-// src/index.js
+// src/index.jsx
 
-import stylesheet from "./index.css";
-import styleModule from "./index.css?module";
+// There's no need to import a value here, since the contents will be included when importing from styles
+import "./index.css";
+import importedStyles from "styles";
+import { injectCSS, clearCSS } from "betterdiscord";
+import MyComponent from "./component.jsx";
 
 export default class MyAmazingPlugin {
 	start() {
-		console.log(stylesheet); // will log '.class { color: red; }'
-		console.log(styleModule._content); // will log '.MyAmazingPlugin-index-class { color: red; }'
+		// importedStyles will return the contents of both index.css and component.css
+		injectCSS("MyAmazingPlugin", importedStyles());
+
+		const element = <MyComponent />;
+		console.log("Plugin started");
 	}
 
 	stop() {
+		clearCSS("MyAmazingPlugin");
 		console.log("Plugin stopped");
 	}
 }
 ```
 
-Using both of these extra features, you can use your own implementation of injecting styles, or achieve more advanced behavior like injecting different stylesheets dynamically or at different times.
-
-```js
-// src/index.js
-
-import stylesheet from "./index.css";
-import otherStyleModule from "./styles.css?module";
-
-export default class MyAmazingPlugin {
-	start() {
-		setTimeout(() => {
-			this.styles = stylesheet;
-			BdApi.injectCSS("MyAmazingPlugin", this.styles);
-		}, 1000);
-
-		setTimeout(() => {
-			this.styles += otherStyleModule._content;
-			BdApi.injectCSS("MyAmazingPlugin", this.styles);
-		}, 3000);
-	}
-
-	stop() {
-		BdApi.clearCSS("MyAmazingPlugin");
-	}
-}
-```
-
-## Built-in Styles Module
-
-BundleBD includes a built-in Styles module that provides utilities for injecting and clearing styles. It is not required, but reccommended to use it, especially if imported styleheets are being automatically loaded by the Styles module. For more information, see [Styles](Built-in-Modules#styles).
+The bundler includes typings/autocomplete for the `styles` module, CSS modules and stylesheets. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
 
@@ -453,13 +384,13 @@ The bundler can easily bundle plugins that use Zlibrary. All you need to do is s
 
 ## Usage
 
-Using the library in your plugin itself is very simple as well, just import the library from `@zlibrary` and the base Plugin class from `@zlibrary/plugin` and use them as you would normally.
+Using the library in your plugin itself is very simple as well, just import the library from `zlibrary` and the base Plugin class from `zlibrary/plugin` and use them as you would normally.
 
 ```js
 // src/index.js
 
-import Plugin from "@zlibrary/plugin";
-import { DiscordModules } from "@zlibrary";
+import Plugin from "zlibrary/plugin";
+import { DiscordModules } from "zlibrary";
 
 export default class MyAmazingPlugin extends Plugin {
 	onStart() {
@@ -479,7 +410,7 @@ When bundling, BundleBD will warn you if you import the library without setting 
 
 ## Typings
 
-BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Other File Types
 
@@ -512,7 +443,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-To make sure you have type validation and autocomplete for JSON files, see [here](Configuration#typescript-configuration), and confirm you have `resolveJsonModule` set to true.
+To make sure you have type validation and autocomplete for JSON files in Typescript, see [here](Configuration#typescript-configuration), and confirm you have `resolveJsonModule` set to true.
 
 ## Text Files
 

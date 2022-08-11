@@ -25,11 +25,10 @@
 -   [Plugin Configuration](Configuration#plugin-configuration)
 -   [Typescript Configuration](Configuration#typescript-configuration)
 
-### [Built-in Modules](Built-in-Modules)
+### [Library](Library)
 
--   [SettingsManager](Built-in-Modules#settingsmanager)
--   [StringsManager](Built-in-Modules#stringsmanager)
--   [Styles](Built-in-Modules#styles)
+-   [SettingsManager](Library#settingsmanager)
+-   [StringsManager](Library#stringsmanager)
 
 ### [FAQ](FAQ)
 

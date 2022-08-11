@@ -26,27 +26,7 @@ export default class Plugin {
 }
 ```
 
-### Solution 2: Importing from BundleBD
-
-Just like including a reference directive, you can import one of the bundler's [built-in modules](Built-in-Modules) or anything from BundleBD, and Typescript will detect the bundler's types. **Don't do this if you're not actually using the imported module or item.**
-
-```ts
-import { Styles } from "bundlebd";
-import "./index.css";
-
-export default class Plugin {
-	start() {
-		Styles.inject();
-		console.log("No more type issues!");
-	}
-
-	stop() {
-		Styles.clear();
-	}
-}
-```
-
-### Solution 3: TSConfig (Recommended)
+### Solution 2: TSConfig (Recommended)
 
 Using a TSConfig file requires a little extra work, but should automatically detect the bundler's types in _every_ file. Simply make a `tsconfig.json` file in your root folder with the following contents:
 
