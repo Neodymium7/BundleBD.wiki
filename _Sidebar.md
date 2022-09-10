@@ -15,8 +15,8 @@
 
 ### [Command Arguments](Command-Arguments)
 
--   [Plugin](Command-Arguments#plugin)
 -   [Development Mode](Command-Arguments#development-mode)
+-   [Plugin](Command-Arguments#plugin)
 -   [npm Scripts](Command-Arguments#npm-scripts)
 
 ### [Configuration](Configuration)

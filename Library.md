@@ -18,6 +18,14 @@ Creates a new `SettingsManager` object with the given default settings. Takes as
 constructor<Settings>(defaultSettings: Settings)
 ```
 
+### `keys`
+
+An array of all the settings keys.
+
+```ts
+keys: (keyof Settings)[]
+```
+
 ### `get()`
 
 Gets the value of a setting, or a default value if the setting does not exist. Takes as a parameter the key of the setting, and returns the value of the setting.
@@ -58,12 +66,12 @@ Removes all listeners. Used for cleanup from [`addListener`](#addlistener). Shou
 clearListeners(): void
 ```
 
-### `useSettingState()`
+### `useSettingsState()`
 
-A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets a setting as a stateful variable. Takes the same parameters as [`get`](#get).
+A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets the settings object as a stateful variable.
 
 ```ts
-useSettingState<Key extends keyof Settings>(key: Key): Settings[Key]
+useSettingsState(): Settings
 ```
 
 ## Example
@@ -74,10 +82,10 @@ An example of the Settings module in action.
 import { SettingsManager } from "bundlebd";
 
 export default class Plugin {
-	start() {
-		// Creates a new SettingsManager with the given default settings
-		this.Settings = new SettingsManager({ color: "red", checked: true });
+	// Creates a new SettingsManager with the given default settings
+	Settings = new SettingsManager({ color: "red", checked: true });
 
+	start() {
 		// Gets the value of the 'color' setting. Since no value is saved, returns the default of 'red'.
 		const red = this.Settings.get("color");
 
@@ -109,7 +117,7 @@ export default class Plugin {
 ```jsx
 export default function MyComponent(props) {
 	// Now whenever the value of the 'color' setting changes, the component will be updated.
-	const color = Settings.useSettingState("color");
+	const { color } = Settings.useSettingsState();
 
 	return <div style={{ color }}>This text is colored!</div>;
 }
@@ -139,12 +147,20 @@ Gets a string from Discord's selected locale (or default locale if the string is
 get(key: string): string
 ```
 
+### `subscribe()`
+
+Subscribes to Discord's locale changes. Should be run on plugin start.
+
+```ts
+subscribe(): void
+```
+
 ### `unsubscribe()`
 
 Unsubscribes from Discord's locale changes. Should be run on plugin stop.
 
 ```ts
-static unsubscribe(): void
+unsubscribe(): void
 ```
 
 ## Example
@@ -165,9 +181,12 @@ const locales = {
 };
 
 export default class Plugin {
+	// Initializes a new StringsManager with the locales object and sets the default locale to 'en-US'. It already is by default, but this is just to demonstrate usage of the method.
+	Strings = new StringsManager(locales, "en-US");
+
 	start() {
-		// Initializes a new StringsManager with the locales object and sets the default locale to 'en-US'. It already is by default, but this is just to demonstrate usage of the method.
-		this.Strings = new StringsManager(locales, "en-US");
+		// Subscribes to locale changes.
+		this.Strings.subscribe();
 
 		// Gets the string at key 'HELLO' for Discord's selected locale (Let's say its English for now). So it will return 'Hello'.
 		let hello = this.Strings.get("HELLO");
@@ -211,8 +230,10 @@ import { StringsManager } from "bundlebd";
 import locales from "./locales.json";
 
 export default class Plugin {
+	Strings = new StringsManager(locales);
+
 	start() {
-		this.Strings = new StringsManager(locales);
+		this.Strings.subscribe();
 	}
 
 	stop() {
