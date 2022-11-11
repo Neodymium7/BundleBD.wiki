@@ -13,11 +13,15 @@
 -   [ZeresPluginLibrary Support](Getting-Started#zerespluginlibrary-support)
 -   [Other File Types](Getting-Started#other-file-types)
 
-### [Command Arguments](Command-Arguments)
+### [Command Options](Command-Options)
 
--   [Development Mode](Command-Arguments#development-mode)
--   [Plugin](Command-Arguments#plugin)
--   [npm Scripts](Command-Arguments#npm-scripts)
+-   [input](Command-Options#input)
+-   [output](Command-Options#output)
+-   [dev](Command-Options#dev)
+-   [bd-path](Command-Options#bd-path)
+-   [plugin](Command-Options#plugin)
+-   [version](Command-Options#version)
+-   [npm Scripts](Command-Options#npm-scripts)
 
 ### [Configuration](Configuration)
 
@@ -27,8 +31,14 @@
 
 ### [Library](Library)
 
--   [SettingsManager](Library#settingsmanager)
--   [StringsManager](Library#stringsmanager)
+-   [createSettings](Library#createsettings)
+-   [createStrings](Library#createstrings)
+-   [WebpackUtils](Library#webpackutils)
+
+### [Miscellaneous](Miscellaneous)
+
+-   [meta](Miscellaneous#meta)
+-   [styles](Miscellaneous#styles)
 
 ### [FAQ](FAQ)
 

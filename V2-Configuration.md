@@ -1,0 +1,167 @@
+BundleBD includes many different options for configuration. Its behavior and options are configured in two different files: the [Bundler Configuration](#bundler-configuration) and the [Plugin Configuration](#plugin-configuration). Each configuration type has defaults, so neither type of file is required, but they are highly reccomended.
+
+# Bundler Configuration
+
+The Bundler Configuration configures the basic behavior of the bundler in a `bundlebd.config.json` file in the root directory.
+
+## entry
+
+A relative path to the entry folder for a plugin. This is the folder that contains a plugin's main file and [Plugin Configuration](#plugin-configuration) file. You can use `[plugin]` anywhere in the value to refer to a [Plugin](Command-Arguments#plugin) argument passed to the command.
+
+**Defaults to `src`.**
+
+## output
+
+A relative path to the folder that a bundled plugin will be placed into. You can use `[plugin]` anywhere in the value to refer to a [Plugin](Command-Arguments#plugin) argument passed to the command.
+
+**Defaults to `dist`.**
+
+## devOutput
+
+A relative path to the folder that a bundled plugin will be placed into when [Development Mode](Command-Arguments#development-mode) is enabled. You can use `[plugin]` anywhere in the value to refer to a [Plugin](Command-Arguments#plugin) argument passed to the command.
+
+**Defaults to the value of [output](#output).**
+
+## readmeOutput
+
+A relative path to the folder that a README.md file generated with the Plugin Configuration's [readme](#readme) option will be placed into when not in [Development Mode](Command-Arguments#development-mode). You can use `[plugin]` anywhere in the value to refer to a [Plugin](Command-Arguments#plugin) argument passed to the command.
+
+**Defaults to the value of [output](#output).**
+
+## bdPath
+
+An absolute path to BetterDiscord's main folder. This is used to copy the bundled plugin to the plugins folder when [Development Mode](Command-Arguments#development-mode) is enabled. If you want to disable copying the bundled plugin, set this value to `none`.
+
+**By default, will warn the user that no bdPath is set.**
+
+## Example
+
+```jsonc
+// bundlebd.config.json
+
+{
+	"entry": "[plugin]/src",
+	"output": "[plugin]/dist",
+	"devOutput": "builds",
+	"readmeOutput": "[plugin]",
+	"bdPath": "C:/Users/Neodymium/AppData/Roaming/BetterDiscord"
+}
+```
+
+# Plugin Configuration
+
+The Plugin Configuration configures the plugin-specific information and options in a `config.json` file in your plugin's entry folder.
+
+## meta
+
+The plugin's metadata that will be used to generate the plugin's meta. See [here](https://docs.betterdiscord.app/plugins/introduction/structure#meta) for more information on each possible property.
+
+**Defaults to:**
+
+```jsonc
+{
+	"name": "Plugin",
+	"author": "Unknown",
+	"description": "Plugin bundled with BundleBD",
+	"version": "1.0.0"
+}
+```
+
+### What's the difference between the meta's name property and the [Plugin](Command-Arguments#plugin) command argument?
+
+The meta's name is for resolving the name of the plugin inside of the plugin itself, such as its meta, config, and filename. On the other hand, the Plugin argument is used for resolving paths given in the [Bundler Configuration](#bundler-configuration). If a Plugin argument is given, it will usually be the same as the plugin's name, but it does not alter or configure the plugin's name in any way.
+
+## changelog
+
+A ZLibrary style changelog array. See the [Docs](https://rauenzi.github.io/BDPluginLibrary/docs/tutorial-getting-started.html#skeleton-configjson) for more information on the specific options.
+
+**Excluded by default.**
+
+**_Note: Changelogs are only currently suported on plugins using ZLibrary._**
+
+## entry
+
+The relative path from the plugin's [entry folder](#entry) to the main file of the plugin.
+
+**Defaults to `index`.**
+
+## zlibrary
+
+A boolean that determines whether or not to bundle the plugin with [ZeresPluginLibrary support](Getting-Started#zerespluginlibrary-support).
+
+**Defaults to `false`.**
+
+## readme
+
+If true, the bundler will look for a README.md file in the plugin's entry folder, parse it with the plugin's meta using `{{` and `}}` as delimeters, and copy the result to the output folder or relative path given by the Bundler Configuration's [readmeOutput](#readmeoutput) option.
+
+As an example, if the value of readme is `true`:
+
+`src/README.md` (input):
+
+```md
+# {{name}}
+
+{{description}}
+
+by {{author}}
+
+## Some other stuff here
+```
+
+`dist/README.md` (output):
+
+```md
+# MyAmazingPlugin
+
+A plugin that does absolutely nothing
+
+by Neodymium
+
+## Some other stuff here
+```
+
+If the value of [readmeOutput](#entry) was given, such as with a value of `[plugin]/readme`, the output would be placed in `MyAmazingPlugin/readme/README.md` instead.
+
+**Defaults to `false`.**
+
+## Example
+
+```jsonc
+// MyAmazingPlugin/src/config.json (Using the entry folder from the Bundle Configuration example)
+
+{
+	"meta": {
+		"name": "MyAmazingPlugin",
+		"author": "Neodymium",
+		"description": "A plugin that does absolutely nothing",
+		"version": "1.0.0"
+	},
+	"changelog": [
+		{ "title": "Added", "items": ["Added stuff"] },
+		{ "title": "Fixed", "type": "fixed", "items": ["Fixed a bug", "Fixed another bug"] }
+	],
+	"entry": "main.js",
+	"zlibrary": true,
+	"readme": true
+}
+```
+
+# Typescript Configuration
+
+While by no means required, configuring Typescript can solve issues with Typescript not resolving typings, and can make development easier. Thus, it is recommended. To configure Typescript, just add a `tsconfig.json` file in your root folder. Here's an example of a simple TSConfig with some recommended settings for using the bundler:
+
+```jsonc
+// tsconfig.json
+
+{
+	"compilerOptions": {
+		"types": ["node", "bundlebd"],
+		"resolveJsonModule": true,
+		"allowSyntheticDefaultImports": true,
+		"jsx": "react-jsx"
+	}
+}
+```
+
+For more information on TSConfig files, their options, and what each one does, see the [TSConfig Reference](https://www.typescriptlang.org/tsconfig).

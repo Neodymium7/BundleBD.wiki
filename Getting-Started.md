@@ -42,32 +42,28 @@ Now that you have your bundled plugin, you might want to configure it beyond the
 
 Luckily, customizing the plugin's name is easy.
 
-To start, create a `config.json` file in the same folder as your plugin's main file. So in our example, the file would be in `src`. In this configuration file, you can add information to the plugin's meta, like it's name:
+To start, create a `plugin.json` file in the same folder as your plugin's main file. So in our example, the file would be in `src`. In this configuration file, you can add information about the plugin, like it's name:
 
 ```jsonc
-// src/config.json
+// src/plugin.json
 
 {
-	"meta": {
-		"name": "MyAmazingPlugin"
-	}
+	"name": "MyAmazingPlugin"
 }
 ```
 
-The name in the meta will also be stripped of any whitespace and used as the bundled plugin's filename'.
+The name in the plugin configuration will also be stripped of any whitespace and used as the bundled plugin's filename.
 
-In the `config.json` file, you can specify more information about your plugin as well. For example, the contents of the file might look like:
+In the `plugin.json` file, you can specify more meta information about your plugin as well. For example, the contents of the file might look like:
 
 ```jsonc
-// src/config.json
+// src/plugin.json
 
 {
-	"meta": {
-		"name": "MyAmazingPlugin",
-		"author": "Neodymium",
-		"description": "A plugin that does absolutely nothing",
-		"version": "1.0.0"
-	}
+	"name": "MyAmazingPlugin",
+	"author": "Neodymium",
+	"description": "A plugin that does absolutely nothing",
+	"version": "1.0.0"
 }
 ```
 
@@ -75,7 +71,7 @@ Now when you bundle your plugin, the bundler will detect the configuration file 
 
 ## Multiple Files/Modules
 
-Of course, the real appeal of using a bundler is the ability to bundle multiple modules into one plugin file. To use multiple files/modules, just use Javascript's [ES module syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). As an example, let's say there are two files in the `src` folder with the following contents:
+Of course, the real appeal of using a bundler is the ability to bundle multiple modules into one plugin file. To use multiple files/modules, just use Javascript's [module syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). As an example, let's say there are two files in the `src` folder with the following contents:
 
 ```js
 // src/index.js
@@ -158,7 +154,7 @@ export default class MyAmazingPlugin {
 
 ## With Typescript
 
-Using JSX alongside Typescript is still simple, but may result in some errors.
+Using JSX alongside Typescript is still simple, but requires some additional thought.
 
 First, if you use JSX in Typescript, make sure the file has a `.tsx` extension. Not doing so will result in errors, and the plugin will not bundle successfully.
 
@@ -174,7 +170,7 @@ You can safely ignore this warning, as the bundler will include a reference to D
 import React from "react";
 ```
 
-...at the top of your file. The second is to create a `tsconfig.json` file in the project's root directory with the following contents:
+...at the top of your file. The second is to create a `tsconfig.json` file in your project's root directory with the following contents:
 
 ```json
 {
@@ -188,7 +184,7 @@ See [Typescript Configuration](Configuration#typescript-configuration) for more 
 
 # Using BdApi
 
-Utilizing functions and utilities from BdApi is easy, just import them from `betterdiscord`.
+Utilizing functions and utilities from BdApi is easy, just import them from `betterdiscord`. BundleBD will also automatically create a bound BdApi instance with the plugin's name, so there's no need to use callers or IDs!
 
 ```js
 // src/index.js
@@ -204,36 +200,36 @@ export default class MyAmazingPlugin {
 }
 ```
 
+_(Note: The `BdApi` global is also still available)_
+
 The bundler includes typings/autocomplete for BdApi. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+
+_Thanks to [Zerthox](https://github.com/Zerthox/betterdiscord-types) for the BdApi typings!_
 
 # Using Stylesheets
 
-**_(Currently BundleBD supports CSS, [SCSS](https://sass-lang.com/guide), and [Sass](https://sass-lang.com/guide), but more CSS extension languages may be added in the future)_**
-
-As should be expected by this point, stylesheets are also easy to use. Importing a stylesheet will give you a string of the stylesheet's [processed](#imports-and-urls) CSS, which you can then inject like normal CSS.
+As should be expected by this point, stylesheets are also easy to use. Importing a stylesheet will give you a string of the stylesheet's [processed](#imports-and-urls) CSS, which you can then inject like normal CSS. Local @imports and URLs included in imported stylesheets will also be bundled with the plugin.
 
 ```js
 // src/index.js
 
 import styles from "./index.css";
-import { injectCSS, clearCSS } from "betterdiscord";
+import { DOM } from "betterdiscord";
 
 export default class MyAmazingPlugin {
 	start() {
-		injectCSS("MyAmazingPlugin", styles);
+		DOM.addStyle(styles);
 		console.log("Plugin started");
 	}
 
 	stop() {
-		clearCSS("MyAmazingPlugin");
+		DOM.removeStyle();
 		console.log("Plugin stopped");
 	}
 }
 ```
 
-## Imports and URLs
-
-Local @imports and URLs included in imported stylesheets will be bundled with the plugin. For more information on how imports and URLs are handled, see [here](https://github.com/webpack-contrib/css-loader#readme), and for information on how local files like images will be bundled, see [Other File Types](#other-file-types).
+BundleBD also supports CSS preprocessors like [Sass](https://sass-lang.com/) and [Less](http://lesscss.org/). Just import a file with the appropriate extension, and the bundler will automatically transpile it for you.
 
 ## What Are CSS Modules?
 
@@ -241,19 +237,17 @@ A great feature included with the bundler is the ability to use CSS modules. You
 
 Let's say two plugins inject styles, and both include the same class. This will result in conflicts between the two plugins, and the styling might not work as intended. You could change all the class names in the plugins to be unique, or you could use CSS modules instead.
 
-When importing CSS modules, the bundler will take the normal stylesheet with local class like this:
+When importing CSS modules, the bundler will take the normal stylesheet like this:
 
 ```css
-/* A local class */
 .class {
 	color: red;
 }
 ```
 
-And turn it into something like this with global classes:
+And turn it into something like this:
 
 ```css
-/* A global class that will be used in the injected stylesheet */
 .Plugin-index-class {
 	color: red;
 }
@@ -263,11 +257,11 @@ This makes conflicts much less likely. CSS modules have many more use cases and 
 
 ## Using CSS Modules
 
-Using CSS modules is very similar to using regular stylsheets:
+Using CSS modules is very similar to using regular stylesheets:
 
-The bundler will treat any files with the extention `.module.css`, `.module.scss`, `.module.sass`, etc. as CSS modules. Also, if you include a query string of `?module` to any normal stylesheet, it will be treated as a CSS module.
+The bundler will treat any files with the extension `.module.css`, `.module.scss`, `.module.sass`, etc. as CSS modules.
 
-The one difference is that the imported CSS module will export an object with the local class names as keys to get the global class names. It will also export a `content` variable with a string of the processed CSS.
+The one difference is that the imported CSS module will export an object with the original classes as keys to get the processed classes. It will also export a `css` variable with a string of the processed CSS.
 
 ```css
 /* src/index.module.css */
@@ -280,12 +274,12 @@ The one difference is that the imported CSS module will export an object with th
 ```js
 // src/index.jsx
 
-import styleModule, { content } from "./index.module.css";
-import { injectCSS, clearCSS } from "betterdiscord";
+import styleModule, { css } from "./index.module.css";
+import { DOM } from "betterdiscord";
 
 export default class MyAmazingPlugin {
 	start() {
-		injectCSS("MyAmazingPlugin", content);
+		DOM.addStyle(css);
 
 		// Now the content of the element will be red!
 		const element = <div className={styleModule.redText}>Hello World!</div>;
@@ -293,44 +287,25 @@ export default class MyAmazingPlugin {
 	}
 
 	stop() {
-		clearCSS("MyAmazingPlugin");
+		DOM.removeStyle();
 		console.log("Plugin stopped");
 	}
 }
 ```
 
-**Or with the query string option (my personal preference):**
-
-```css
-/* src/index.css */
-
-.redText {
-	color: red;
-}
-```
-
-```js
-// src/index.jsx
-
-import styleModule, { content } from "./index.css?module";
-import { injectCSS, clearCSS } from "betterdiscord";
-
-//... Rest of the Code ...
-```
-
-## Importing Multiple Stylsheets
+## Importing Multiple Stylesheets
 
 Often, it will be required to import multiple stylesheets, or import stylesheets in multiple files. BundleBD has a simple tool to deal with this: the `styles` module.
 
-Importing from `styles` will give you a function that returns a string of all of the imported stylsheets from every file in your plugin.
+Importing from `styles` will give you a function that returns a string containing the processed contents of all of the imported stylesheets from every file in your plugin.
 
-_(Note: If you're only using the `styles` module to inject your stylesheets, you don't need to import from the stylesheet or import `content` from the CSS module, as seen in the example.)_
+_(Note: If you're only using the `styles` module to inject your stylesheets, you don't need to import anything from a stylesheet or import `css` from a CSS module, as seen in the example.)_
 
 ```js
 // src/component.jsx
 
-// There's no need to import content here, since the contents will be included when importing from styles
-import styleModule from "./component.css?module";
+// There's no need to import 'css' here, since the contents will be included when importing from styles
+import styleModule from "./component.module.css";
 
 export default function MyComponent() {
 	return <div className={styleModule.class}>Hello World</div>;
@@ -340,47 +315,49 @@ export default function MyComponent() {
 ```js
 // src/index.jsx
 
+import styles from "styles";
+import { DOM } from "betterdiscord";
 // There's no need to import a value here, since the contents will be included when importing from styles
 import "./index.css";
-import importedStyles from "styles";
-import { injectCSS, clearCSS } from "betterdiscord";
 import MyComponent from "./component.jsx";
 
 export default class MyAmazingPlugin {
 	start() {
-		// importedStyles will return the contents of both index.css and component.css
-		injectCSS("MyAmazingPlugin", importedStyles());
+		// 'styles' will return the contents of both index.css and component.module.css
+		DOM.addStyle(styles());
 
 		const element = <MyComponent />;
 		console.log("Plugin started");
 	}
 
 	stop() {
-		clearCSS("MyAmazingPlugin");
+		DOM.removeStyle();
 		console.log("Plugin stopped");
 	}
 }
 ```
 
-The bundler includes typings/autocomplete for the `styles` module, CSS modules and stylesheets. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+The bundler includes typings/autocomplete for the `styles` module, CSS modules, and stylesheets. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
 
-The bundler can easily bundle plugins that use Zlibrary. All you need to do is set [zlibrary](Configuration#zlibrary) to true in your plugin's `config.json` file:
+**_(Note: Developers are advised to start moving away from using ZLibrary. Since much of its functionality is being brought over to BdApi, and the things that are missing (settings, changelogs, etc.) are planned to be added relatively soon, it is recommended to use BdApi instead.)_**
+
+The bundler can easily bundle plugins that use Zlibrary. All you need to do is set `zlibrary` to true in your plugin's `plugin.json` file:
 
 ```jsonc
-// src/config.json
+// src/plugin.json
 
 {
-	"meta": {
-		"name": "MyAmazingPlugin",
-		"author": "Neodymium",
-		"description": "A plugin that does absolutely nothing",
-		"version": "1.0.0"
-	},
+	"name": "MyAmazingPlugin",
+	"author": "Neodymium",
+	"description": "A plugin that does absolutely nothing",
+	"version": "1.0.0",
 	"zlibrary": true
 }
 ```
+
+For more in-depth ZeresPluginLibrary configuration, you can also set the `zlibrary` property to an object. See [here](Configuration#zlibrary) for more info.
 
 ## Usage
 
@@ -394,7 +371,7 @@ import { DiscordModules } from "zlibrary";
 
 export default class MyAmazingPlugin extends Plugin {
 	onStart() {
-		const UserStore = DiscordModules.UserStore;
+		const { UserStore } = DiscordModules;
 		console.log(UserStore.getCurrentUser());
 	}
 
@@ -406,7 +383,7 @@ export default class MyAmazingPlugin extends Plugin {
 
 ## Warnings
 
-When bundling, BundleBD will warn you if you import the library without setting the config option to true, or if you use the library without extending your plugin from the base Plugin class, both of which will prevent your plugin from working properly.
+When bundling, BundleBD will warn you if you import the library without setting the config option to true, which would prevent your plugin from working properly.
 
 ## Typings
 
@@ -471,7 +448,7 @@ export default class MyAmazingPlugin {
 
 ## Images
 
-PNG, JPG, and JPEG image are supported as well, and can be imported as Base64 encoded urls:
+PNG, JPG, and JPEG images are supported as well, and can be imported as Base64 data urls:
 
 ```js
 //src/index.jsx
@@ -487,7 +464,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-This behavior also appies to CSS files:
+This behavior also applies within CSS files:
 
 ```css
 /* src/index.css */
@@ -499,28 +476,12 @@ This behavior also appies to CSS files:
 
 ## SVGs
 
-SVGs are treated a little differently than normal images. Importing an SVG in a Javascrript or Typescript file will, by default, give you a React Component to use with JSX:
-
-```jsx
-//src/index.jsx
-
-import Icon from "./icon.svg";
-
-export default class MyAmazingPlugin {
-	start() {
-		const svg = <Icon width="18" height="18" />;
-	}
-
-	stop() {}
-}
-```
-
-If you instead want to import it as a Base64 string, you can use the `?url` resource query:
+SVGs are treated a little differently than normal images. Importing an SVG in a Javascript or Typescript file will, by default, also give you a Base64 data url:
 
 ```js
 //src/index.jsx
 
-import url from "./icon.svg?url";
+import url from "./icon.svg";
 
 export default class MyAmazingPlugin {
 	start() {
@@ -531,4 +492,18 @@ export default class MyAmazingPlugin {
 }
 ```
 
-In CSS files, SVGs will be treated the same as normal [images](#images).
+However, you can also import a React Component to use with JSX by importing `Component` from the svg:
+
+```jsx
+//src/index.jsx
+
+import { Component as Icon } from "./icon.svg";
+
+export default class MyAmazingPlugin {
+	start() {
+		const svg = <Icon width="18" height="18" />;
+	}
+
+	stop() {}
+}
+```

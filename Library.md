@@ -1,64 +1,30 @@
 The BundleBD package includes an optional library with tools for commonly needed functionality like settings, strings, etc. **None of the modules in the library are required or bundled with plugins by default.** The modules can be imported and bundled just like any other file.
 
-_Note: Even though each library module is imported from the same source, BundleBD uses tree shaking to ensure that only the exports used in your plugin will be bundled with it._
+# createSettings
 
-# SettingsManager
-
-**Simple class for managing and using a plugin's settings.**
+Creates a new `Settings` object with the given default settings to help manage settings for your plugin.
 
 ```js
-import { SettingsManager } from "bundlebd";
+import { createSettings } from "bundlebd";
 ```
-
-### `constructor()`
-
-Creates a new `SettingsManager` object with the given default settings. Takes as a parameter an object containing the default settings. The type of the `defaultSettings` object will be used to determine the type of the settings object.
 
 ```ts
-constructor<Settings>(defaultSettings: Settings)
+function createSettings(defaultSettings: SettingsObject): Settings;
 ```
 
-### `keys`
+## Settings
 
-An array of all the settings keys.
+The returned `Settings` object will contain properties for all of the settings supplied in the `defaultSettings` parameter of `createSettings`, as well as the following methods:
 
-```ts
-keys: (keyof Settings)[]
-```
-
-### `get()`
-
-Gets the value of a setting, or a default value if the setting does not exist. Takes as a parameter the key of the setting, and returns the value of the setting.
-
-```ts
-get<Key extends keyof Settings>(key: Key): Settings[Key]
-```
-
-### `set()`
-
-Sets and saves the value of a setting. Takes the key of the setting and the new value as parameters.
-
-```ts
-set<Key extends keyof Settings>(key: Key, value: Settings[Key]): void
-```
-
-### `type Listener`
-
-A callback that is run when a setting is changed.
-
-```ts
-type listener = (key?: keyof Settings, value?: Settings[keyof Settings]) => void;
-```
-
-### `addListener()`
+### `addListener`
 
 Adds a listener that runs when a setting is changed. Takes a callback function with optional key and value arguments (for the key of the changed setting and its new value) to run when a setting is changed. Returns a function to remove the listener.
 
 ```ts
-addListener(callback: Listener): () => void
+addListener(listener: Listener): () => void
 ```
 
-### `clearListeners()`
+### `clearListeners`
 
 Removes all listeners. Used for cleanup from [`addListener`](#addlistener). Should be run at plugin stop if any listeners were added and not removed.
 
@@ -66,35 +32,53 @@ Removes all listeners. Used for cleanup from [`addListener`](#addlistener). Shou
 clearListeners(): void
 ```
 
-### `useSettingsState()`
+### `useSettingsState`
 
 A [React hook](https://reactjs.org/docs/hooks-intro.html) that gets the settings object as a stateful variable.
 
 ```ts
-useSettingsState(): Settings
+useSettingsState(): SettingsObject
 ```
 
-## Example
+## SettingsKey
 
-An example of the Settings module in action.
+A type that represents the keys of a `Settings` object (optionally only those with values of a given type). The type parameters are the type of the `Settings` object, and optionally, a type that the values of the settings must have.
+
+```ts
+export type SettingsKey<S, T = any>
+```
+
+### Example
+
+```ts
+const Settings = createSettings({ foo: "bar", baz: 1 });
+
+type Setting = SettingsKey<typeof Settings>; // "foo" | "baz"
+
+type StringSetting = SettingsKey<typeof Settings, string>; // "foo"
+```
+
+## Example Usage
+
+An example of `createSettings` in action.
 
 ```js
-import { SettingsManager } from "bundlebd";
+import { createSettings } from "bundlebd";
 
 export default class Plugin {
-	// Creates a new SettingsManager with the given default settings
-	Settings = new SettingsManager({ color: "red", checked: true });
+	// Creates a new Settings object with the given default settings
+	Settings = createSettings({ color: "red", checked: true });
 
 	start() {
 		// Gets the value of the 'color' setting. Since no value is saved, returns the default of 'red'.
-		const red = this.Settings.get("color");
+		const red = this.Settings.color;
 
 		// Sets the value of the 'color' setting to 'green' and saves it to the plugin's config file.
-		this.Settings.set("color", "green");
+		this.Settings.color = "green";
 
 		// Gets the value of the 'color' setting. Since a value is saved, returns 'green'.
 		// Since a value is now saved to the plugin's config file, even when the plugin is restarted, each variable will be set to saved value of 'green'.
-		const green = this.Settings.get("color");
+		const green = this.Settings.color;
 
 		// Will log when any setting is changed and what its new value is.
 		const remove = this.Settings.addListener((key, value) => {
@@ -123,31 +107,23 @@ export default function MyComponent(props) {
 }
 ```
 
-# StringsManager
+# createStrings
 
-**Utilities for handling localization and strings.**
+Creates a new `Strings` object with the given strings and default locale to help manage strings and locale changes.
 
 ```js
-import { StringsManager } from "bundlebd";
+import { createStrings } from "bundlebd";
 ```
-
-### `constructor()`
-
-Creates a `StringsManager` object with the given locales object. Takes as parameters an object containing the strings for each locale, and optionally a code for the locale to use as a fallback when strings for Discord's selected locale are not defined (defaults to `"en-US"`).
 
 ```ts
-constructor<Locales>(locales: Locales, defaultLocale?: keyof Locales)
+function createStrings(locales: LocalesObject, defaultLocale: LocaleCode): Strings;
 ```
 
-### `get()`
+## Strings
 
-Gets a string from Discord's selected locale (or default locale if the string is not defined). Takes as a parameter the key of the desired string and returns the string.
+The returned `Strings` object will contain properties for all of the strings for the key corresponding to the current locale in the `locales` parameter of `createStrings`, as well as the following methods:
 
-```ts
-get(key: string): string
-```
-
-### `subscribe()`
+### `subscribe`
 
 Subscribes to Discord's locale changes. Should be run on plugin start.
 
@@ -155,7 +131,7 @@ Subscribes to Discord's locale changes. Should be run on plugin start.
 subscribe(): void
 ```
 
-### `unsubscribe()`
+### `unsubscribe`
 
 Unsubscribes from Discord's locale changes. Should be run on plugin stop.
 
@@ -163,12 +139,12 @@ Unsubscribes from Discord's locale changes. Should be run on plugin stop.
 unsubscribe(): void
 ```
 
-## Example
+## Example Usage
 
-An example of the Strings module in action.
+An example of the `createStrings` in action.
 
 ```js
-import { StringsManager } from "bundlebd";
+import { createStrings } from "bundlebd";
 
 const locales = {
 	"en-US": {
@@ -181,23 +157,23 @@ const locales = {
 };
 
 export default class Plugin {
-	// Initializes a new StringsManager with the locales object and sets the default locale to 'en-US'. It already is by default, but this is just to demonstrate usage of the method.
-	Strings = new StringsManager(locales, "en-US");
+	// Creates a new Strings object with the given locales and sets the default locale to 'en-US'.
+	Strings = createStrings(locales, "en-US");
 
 	start() {
 		// Subscribes to locale changes.
 		this.Strings.subscribe();
 
 		// Gets the string at key 'HELLO' for Discord's selected locale (Let's say its English for now). So it will return 'Hello'.
-		let hello = this.Strings.get("HELLO");
+		let hello = this.Strings.HELLO;
 
 		// Now let's say the user changes their locale to German...
 
 		// It will return 'Hallo' since the string is defined for the selected locale.
-		hello = this.Strings.get("HELLO");
+		hello = this.Strings.HELLO;
 
 		// Since there is no string for the key 'HELLO_WORLD' for German, it will return the string for the key 'HELLO_WORLD' for the default locale, or in this case, English. So it will return 'Hello world!'.
-		hello = this.Strings.get("HELLO_WORLD");
+		hello = this.Strings.HELLO_WORLD;
 	}
 
 	stop() {
@@ -226,11 +202,11 @@ If you want, you can also import the locales object from a JSON file:
 ```js
 // src/index.js
 
-import { StringsManager } from "bundlebd";
+import { createStrings } from "bundlebd";
 import locales from "./locales.json";
 
 export default class Plugin {
-	Strings = new StringsManager(locales);
+	Strings = createStrings(locales);
 
 	start() {
 		this.Strings.subscribe();
@@ -240,4 +216,40 @@ export default class Plugin {
 		this.Strings.unsubscribe();
 	}
 }
+```
+
+# WebpackUtils
+
+A collection of helpful filters and utilities for finding Webpack modules in Discord.
+
+### `store`
+
+Generates a Webpack filter to get a Flux store by its name.
+
+```ts
+store(name: string): Filter
+```
+
+### `byId`
+
+Generates a Webpack filter to get a module by its Webpack id.
+
+```ts
+byId(id: string): Filter
+```
+
+### `byValues`
+
+Generates a Webpack filter to get a module with property values that satisfy a set of filters.
+
+```ts
+byValues(...filters: Filter[]): Filter
+```
+
+### `getModuleWithKey`
+
+Finds a module with a property value that satisfies a filter, as well as the key of that property. Useful for patching.
+
+```ts
+getModuleWithKey(filter: Filter): [any, string]
 ```
