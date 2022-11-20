@@ -2,7 +2,7 @@ BundleBD includes many different options for configuration. Its behavior and opt
 
 # Bundler Configuration
 
-The Bundler Configuration configures the basic behavior of the bundler in a `bundlebd.config.js` file in the root directory. It must set `module.exports` to either a configuration object, or a function that takes a single parameter and returns the configuration object. When bundling, the function will be passed the [Plugin](Command-Arguments#plugin) argument from the command.
+The Bundler Configuration configures the basic behavior of the bundler in a `bundlebd.config.js` file in the root directory. It must set `module.exports` to either a configuration object, or a function that takes one or two parameters and returns the configuration object. When bundling, the function will be passed the [plugin](Command-Options#plugin) and [dev](Command-Options#dev) arguments from the command.
 
 The configuration object can take the following properties:
 
@@ -32,7 +32,7 @@ An array of PostCSS plugins to use when bundling the plugin. See [here](https://
 module.exports = {
 	input: "src",
 	output: ".",
-	postcssPlugins: [require("postcss-preset-env")]
+	postcssPlugins: [require("postcss-preset-env")],
 };
 ```
 
@@ -41,9 +41,9 @@ module.exports = {
 ```js
 // bundlebd.config.js
 
-module.exports = (plugin) => ({
+module.exports = (plugin, dev) => ({
 	input: `${plugin}/src`,
-	output: `${plugin}/dist`
+	output: `${plugin}/dist`,
 });
 ```
 

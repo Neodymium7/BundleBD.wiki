@@ -24,18 +24,6 @@ The `output` option is a path to the folder that the bundled plugin will be plac
 npx bundlebd --output MyAmazingPlugin/dist
 ```
 
-# dev
-
-When passed the `dev` option, the bundler will watch for changes and bundle the plugin when they occur. It will also attempt to copy the bundled plugin to BetterDiscord's plugins folder using the [`bd-path`](#bd-path) option.
-
-**Defaults to `false`.**
-
-## Usage
-
-```
-npx bundlebd --dev
-```
-
 # bd-path
 
 The `bd-path` option is an absolute path to BetterDiscord's main folder. This is used to copy the bundled plugin to the plugins folder with the [`dev`](#dev) option. If you want to disable copying the bundled plugin, set this value to `none`.
@@ -52,6 +40,18 @@ Or if you want to disable copying the bundled plugin:
 
 ```
 npx bundlebd --dev --bd-path none
+```
+
+# dev
+
+When passed the `dev` option, the bundler will watch for changes and bundle the plugin when they occur. It will also attempt to copy the bundled plugin to BetterDiscord's plugins folder using the [`bd-path`](#bd-path) option.
+
+**Defaults to `false`.**
+
+## Usage
+
+```
+npx bundlebd --dev
 ```
 
 # plugin
