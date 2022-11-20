@@ -115,7 +115,6 @@ While by no means required, configuring Typescript can solve issues with Typescr
 
 {
 	"compilerOptions": {
-		"types": ["node", "bundlebd"],
 		"resolveJsonModule": true,
 		"allowSyntheticDefaultImports": true,
 		"jsx": "react-jsx"
@@ -123,4 +122,4 @@ While by no means required, configuring Typescript can solve issues with Typescr
 }
 ```
 
-For more information on TSConfig files, their options, and what each one does, see the [TSConfig Reference](https://www.typescriptlang.org/tsconfig).
+For more information on TSConfig options and their purposes, see the [TSConfig Reference](https://www.typescriptlang.org/tsconfig).
