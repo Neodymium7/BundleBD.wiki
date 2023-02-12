@@ -17,8 +17,9 @@
 
 -   [input](Command-Options#input)
 -   [output](Command-Options#output)
--   [dev](Command-Options#dev)
+-   [require-config](Command-Options#require-config)
 -   [bd-path](Command-Options#bd-path)
+-   [dev](Command-Options#dev)
 -   [plugin](Command-Options#plugin)
 -   [version](Command-Options#version)
 -   [npm Scripts](Command-Options#npm-scripts)

@@ -24,6 +24,18 @@ The `output` option is a path to the folder that the bundled plugin will be plac
 npx bundlebd --output MyAmazingPlugin/dist
 ```
 
+# require-config
+
+The `require-config` option is a boolean that, when true, prevents the default plugin meta from being used and instead requires the plugin to have a `plugin.json` file.
+
+**Defaults to `false`.**
+
+## Usage
+
+```
+npx bundlebd --require-config
+```
+
 # bd-path
 
 The `bd-path` option is an absolute path to BetterDiscord's main folder. This is used to copy the bundled plugin to the plugins folder with the [`dev`](#dev) option. If you want to disable copying the bundled plugin, set this value to `none`.

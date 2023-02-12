@@ -14,6 +14,10 @@ See the [`input` command option](Command-Options#input).
 
 See the [`output` command option](Command-Options#output).
 
+## requireConfig
+
+See the [`require-config` command option](Command-Options#require-config).
+
 ## bdPath
 
 See the [`bd-path` command option](Command-Options#bd-path).
@@ -22,7 +26,11 @@ See the [`bd-path` command option](Command-Options#bd-path).
 
 An array of PostCSS plugins to use when bundling the plugin. See [here](https://postcss.org/) for more information on PostCSS.
 
-**By default, does not bundle with any PostCSS plugins.**
+## importAliases
+
+An array or object of import aliases to use when bundling the plugin.
+
+_The bundler uses [@rollup/plugin-alias](https://github.com/rollup/plugins/tree/master/packages/alias#readme) for import aliases. See the readme for more detailed information on usage and formats._
 
 ## Object Example
 
@@ -33,6 +41,9 @@ module.exports = {
 	input: "src",
 	output: ".",
 	postcssPlugins: [require("postcss-preset-env")],
+	importAliases: {
+		"@components": "src/components",
+	},
 };
 ```
 
