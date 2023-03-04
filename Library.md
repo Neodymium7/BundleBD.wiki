@@ -1,5 +1,9 @@
 The BundleBD package includes an optional library with tools for commonly needed functionality like settings, strings, etc. **None of the modules in the library are required or bundled with plugins by default.** The modules can be imported and bundled just like any other file.
 
+# Logger
+
+A logger to write messages, warnings, and errors to the console labeled with the plugin's name. Contains `log`, `warn`, and `error` methods.
+
 # createSettings
 
 Creates a new `Settings` object with the given default settings to help manage settings for your plugin.
@@ -149,11 +153,11 @@ import { createStrings } from "bundlebd";
 const locales = {
 	"en-US": {
 		HELLO: "Hello",
-		HELLO_WORLD: "Hello world!"
+		HELLO_WORLD: "Hello world!",
 	},
 	de: {
-		HELLO: "Hallo"
-	}
+		HELLO: "Hallo",
+	},
 };
 
 export default class Plugin {
@@ -252,4 +256,19 @@ Finds a module with a property value that satisfies a filter, as well as the key
 
 ```ts
 getModuleWithKey(filter: Filter): [any, string]
+```
+
+### `expectModule`
+
+Finds a module using a filter function, and handles the error if the module is not found. Takes a function to use to filter modules, and an options object containing options for the module search and error handling. Returns the found module or a fallback if defined and the module cannot be found.
+
+The options object takes all options for a normal `getModule` query as well as:
+
+-   `name`: The name of the module (for error logging)
+-   `fatal`: Whether or not to stop plugin execution when the module is not found
+-   `fallback`: A fallback value to use when the module is not found
+-   `onError`: A callback function that is run when the module is not found
+
+```ts
+expectModule<T>(filter: Filter, options?: ExpectModuleOptions<T>): T
 ```
