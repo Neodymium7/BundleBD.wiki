@@ -5,9 +5,9 @@ BundleBD also includes all of the following miscellaneous features and utilities
 The `meta` module contains the plugin's metadata from the [Plugin Configuration](Configuration#plugin-configuration) file.
 
 ```js
-import meta from "meta";
+import { name, author, version } from "meta";
 
-console.log(meta.name, meta.author, meta.version); // Logs the plugin's name, author, and version.
+console.log(name, author, version); // Logs the plugin's name, author, and version.
 ```
 
 # styles

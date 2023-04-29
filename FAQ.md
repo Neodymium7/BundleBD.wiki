@@ -26,7 +26,7 @@ export default class Plugin {
 }
 ```
 
-### Solution 2: TSConfig (Recommended)
+### Solution 2: TSConfig
 
 Using a TSConfig file requires a little extra work, but should automatically detect the bundler's types in _every_ file. Simply make a `tsconfig.json` file in your root folder with the following contents:
 
@@ -44,10 +44,16 @@ Or, if you're already using a TSConfig file, you can add the types property to i
 
 For more information on recommended Typescript configuration, see [here](Configuration#typescript-configuration).
 
+### Solution 3: Global Type Declaration File (Recommended)
+
+To also detect types in every file, you can create a type declaration file in your project's root with a reference to BundleBD's types. For example:
+
+```ts
+// global.d.ts
+
+/// <reference types="bundlebd" />
+```
+
 ## 3. I have a feature/change suggestion or bug to report, what should I do?
 
 Just make an issue on [Github](https://github.com/Neodymium7/BundleBD/issues), and I'll be sure to take a look at it and be happy to solve any problems or consider any requests. Make sure your issue thoroughly and clearly describes the bug or feature, and include any other info like examples, images, etc. that might be helpful.
-
-## 4. Why are there not any built-in Discord Module references?
-
-I didn't really think it was all that necessary. When you're making a smaller plugin, chances are you just want to find and use the modules you need yourself. When you're making a larger, more complex plugin, you'd probably be using ZLibrary and its built-in DiscordModules. If there becomes a need for it or if I get a lot of requests for it (like that many people will really be using this bundler lmao), I'll definitely put in the effort to add some.

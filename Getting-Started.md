@@ -1,6 +1,6 @@
 # Installation
 
-To install BundleBD, simply create a new folder, open it in [VSCode](https://code.visualstudio.com/) or your preferred editor/terminal, and run:
+To install BundleBD, simply create a new folder, open it in your preferred editor/terminal, and run:
 
 ```
 npm i bundlebd -D
@@ -8,7 +8,7 @@ npm i bundlebd -D
 
 # Basics
 
-First make sure you read the [BetterDiscord Plugin Docs](https://docs.betterdiscord.app/plugins/) and know at least the basics of making plugins.
+First make sure you read the [BetterDiscord Plugin Docs](https://docs.betterdiscord.app/plugins/) and know at least the basics of plugin development.
 
 ## Basic Usage
 
@@ -28,33 +28,7 @@ export default class MyAmazingPlugin {
 }
 ```
 
-Now you can run...
-
-```
-npx bundlebd
-```
-
-...in the terminal to bundle the plugin. The bundler will, by default, place the bundled plugin in the `dist` folder, creating it if necessary.
-
-## Basic Configuration
-
-Now that you have your bundled plugin, you might want to configure it beyond the defaults. The default name _'Plugin'_ doesn't sound very appealing or descriptive.
-
-Luckily, customizing the plugin's name is easy.
-
-To start, create a `plugin.json` file in the same folder as your plugin's main file. So in our example, the file would be in `src`. In this configuration file, you can add information about the plugin, like it's name:
-
-```jsonc
-// src/plugin.json
-
-{
-	"name": "MyAmazingPlugin"
-}
-```
-
-The name in the plugin configuration will also be stripped of any whitespace and used as the bundled plugin's filename.
-
-In the `plugin.json` file, you can specify more meta information about your plugin as well. For example, the contents of the file might look like:
+Then, create a `plugin.json` file in the same folder as your plugin's main file. In this configuration file, add information about the plugin, like it's name, author, description and version:
 
 ```jsonc
 // src/plugin.json
@@ -67,7 +41,17 @@ In the `plugin.json` file, you can specify more meta information about your plug
 }
 ```
 
-Now when you bundle your plugin, the bundler will detect the configuration file and use its information instead of the defaults. For all configuration options, see [Plugin Configuration](Configuration#plugin-configuration).
+_(Note: The name in the plugin configuration will also be stripped of any whitespace and used as the bundled plugin's filename.)_
+
+The only required fields are `name`, `author`, `description`, and `version`, but you can add other information as well. For all configuration options, see [Plugin Configuration](Configuration#plugin-configuration).
+
+Now you can run...
+
+```
+npx bundlebd
+```
+
+...in the terminal to bundle the plugin. The bundler will, by default, place the bundled plugin in the `dist` folder, creating it if necessary.
 
 ## Multiple Files/Modules
 
@@ -448,7 +432,7 @@ export default class MyAmazingPlugin {
 
 ## Images
 
-PNG, JPG, and JPEG images are supported as well, and can be imported as Base64 data urls:
+PNG, JPEG, and other image types are supported as well, and can be imported as Base64 data urls:
 
 ```js
 //src/index.jsx

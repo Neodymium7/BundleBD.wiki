@@ -14,13 +14,19 @@ See the [`input` command option](Command-Options#input).
 
 See the [`output` command option](Command-Options#output).
 
-## requireConfig
-
-See the [`require-config` command option](Command-Options#require-config).
-
 ## bdPath
 
 See the [`bd-path` command option](Command-Options#bd-path).
+
+## moduleComments
+
+See the [`module-comments` command option](Command-Options#module-comments).
+
+## format
+
+An object with options for the formatting of the bundled plugin. Contains the following properties:
+
+-   indent: The string to use for indentation. Defaults to `"\t"`.
 
 ## postcssPlugins
 
@@ -28,23 +34,45 @@ An array of PostCSS plugins to use when bundling the plugin. See [here](https://
 
 ## importAliases
 
-An array or object of import aliases to use when bundling the plugin.
+An object of import aliases to use when bundling the plugin.
 
-_The bundler uses [@rollup/plugin-alias](https://github.com/rollup/plugins/tree/master/packages/alias#readme) for import aliases. See the readme for more detailed information on usage and formats._
+The keys are the aliases, and the values are the relative paths to the files or folders that will replace the aliases.
+
+You can also include `/*` at the end of alias and replacement paths to include every file and folder within the path. For example, `"@components/*": "src/components/*"` will replace all imports beginning with `@components` with imports of the files and folders within `src/components`.
+
+_(Note: Using the `/*` pattern will also allow you to import the `index` file within that directory. For example, `"@components/*": "src/components/*"` will allow you to import from `@components`, which will be replaced with `src/components/index`)_
+
+## defineConfig Function (Optional)
+
+BundleBD offers an optional `defineConfig` helper function for typings and autocomplete with bundler configuration files.
+
+To use it, just import it from `bundlebd` and pass it the configuration object or function:
+
+```js
+// bundlebd.config.js
+
+const { defineConfig } = require("bundlebd");
+
+module.exports = defineConfig({
+	...
+})
+```
 
 ## Object Example
 
 ```js
 // bundlebd.config.js
 
-module.exports = {
+const { defineConfig } = require("bundlebd");
+
+module.exports = defineConfig({
 	input: "src",
 	output: ".",
 	postcssPlugins: [require("postcss-preset-env")],
 	importAliases: {
-		"@components": "src/components",
+		"@components/*": "src/components/*",
 	},
-};
+});
 ```
 
 ## Function Example
@@ -52,10 +80,15 @@ module.exports = {
 ```js
 // bundlebd.config.js
 
-module.exports = (plugin, dev) => ({
+const { defineConfig } = require("bundlebd");
+
+module.exports = defineConfig((plugin, dev) => ({
 	input: `${plugin}/src`,
 	output: `${plugin}/dist`,
-});
+	format: {
+		indent: "  ",
+	},
+}));
 ```
 
 # Plugin Configuration
@@ -68,16 +101,7 @@ The configuration can contains all of the following properties for the plugin's 
 
 Properties for the plugin's metadata that will be used to generate the plugin's meta. They should be placed in the main object of the file. See [here](https://docs.betterdiscord.app/plugins/introduction/structure#meta) for more information on each possible property.
 
-**Defaults to:**
-
-```jsonc
-{
-	"name": "Plugin",
-	"author": "Unknown",
-	"description": "Plugin bundled with BundleBD",
-	"version": "1.0.0"
-}
-```
+**The `name`, `author`, `description`, and `version` properties are required.**
 
 ## entry
 
@@ -127,7 +151,7 @@ While by no means required, configuring Typescript can solve issues with Typescr
 {
 	"compilerOptions": {
 		"resolveJsonModule": true,
-		"allowSyntheticDefaultImports": true,
+		"esModuleInterop": true,
 		"jsx": "react-jsx"
 	}
 }
