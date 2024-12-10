@@ -42,18 +42,6 @@ Or if you want to disable copying the bundled plugin:
 npx bundlebd --dev --bd-path none
 ```
 
-# module-comments
-
-When the `module-comments` option is true, the bundler will add comments to bundled plugins separating different modules. Since the default is true, this option is only useful if you want to disable the comments.
-
-**Defaults to `true`.**
-
-## Usage
-
-```
-npx bundlebd --module-comments false
-```
-
 # dev
 
 When passed the `dev` option, the bundler will watch for changes and bundle the plugin when they occur. It will also attempt to copy the bundled plugin to BetterDiscord's plugins folder using the [`bd-path`](#bd-path) option.

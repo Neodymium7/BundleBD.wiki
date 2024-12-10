@@ -18,15 +18,12 @@ See the [`output` command option](Command-Options#output).
 
 See the [`bd-path` command option](Command-Options#bd-path).
 
-## moduleComments
-
-See the [`module-comments` command option](Command-Options#module-comments).
-
 ## format
 
 An object with options for the formatting of the bundled plugin. Contains the following properties:
 
 -   indent: The string to use for indentation. Defaults to `"\t"`.
+-   moduleComments: When true, adds comments to bundled plugins separating different modules. Defaults to `true`.
 
 ## postcssPlugins
 
@@ -93,7 +90,7 @@ module.exports = defineConfig((plugin, dev) => ({
 
 # Plugin Configuration
 
-The Plugin Configuration configures the plugin-specific information and options in a `plugin.json` file in your plugin's entry folder.
+The Plugin Configuration configures the plugin-specific information and options in a `manifest.json` file in your plugin's entry folder.
 
 The configuration can contains all of the following properties for the plugin's meta, as well as additional options:
 
@@ -115,20 +112,10 @@ A boolean that determines whether or not to include a script that will install t
 
 **defaults to `true`.**
 
-## zlibrary
-
-A boolean or object that determines whether or not to bundle the plugin with [ZeresPluginLibrary support](Getting-Started#zerespluginlibrary-support).
-
-If it is a boolean with a value of true, the plugin will be bundled with ZeresPluginLibrary support, and the meta properties will be used to generate a ZLibrary config object.
-
-For more in-depth configuration, you can set it to an object that will be used as the ZLibrary config object. If any required fields in the 'info' property are missing, they will be filled in using the other meta properties. The object can take the 'info' and 'changelog' properties, as well as others. For an example, see [here](https://rauenzi.github.io/BDPluginLibrary/docs/tutorial-getting-started.html#skeleton-configjson).
-
-**Defaults to `false`.**
-
 ## Example
 
 ```jsonc
-// MyAmazingPlugin/src/plugin.json (Using the entry folder from the Bundle Configuration example)
+// MyAmazingPlugin/src/manifest.json (Using the entry folder from the Bundle Configuration example)
 
 {
 	"name": "MyAmazingPlugin",
@@ -136,8 +123,7 @@ For more in-depth configuration, you can set it to an object that will be used a
 	"description": "A plugin that does absolutely nothing",
 	"version": "1.0.0",
 	"entry": "index.js",
-	"installScript": true,
-	"zlibrary": true
+	"installScript": true
 }
 ```
 

@@ -1,4 +1,4 @@
-# BundleBD v4 Wiki
+# BundleBD v5 Wiki
 
 Here you'll find all the documentation for BundleBD and its features. You can use the sidebar to navigate to different pages and sections.
 

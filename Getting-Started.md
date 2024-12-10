@@ -28,10 +28,10 @@ export default class MyAmazingPlugin {
 }
 ```
 
-Then, create a `plugin.json` file in the same folder as your plugin's main file. In this configuration file, add information about the plugin, like it's name, author, description and version:
+Then, create a `manifest.json` file in the same folder as your plugin's main file. In this configuration file, add information about the plugin, like it's name, author, description and version:
 
 ```jsonc
-// src/plugin.json
+// src/manifest.json
 
 {
 	"name": "MyAmazingPlugin",
@@ -115,7 +115,7 @@ export function hello(name: string): string {
 
 ## Typings
 
-To resolve issues with typings for BdApi, Zlibrary, and more, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
+To resolve issues with typings for BdApi and other utilities, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Using [JSX](https://reactjs.org/docs/introducing-jsx.html)
 
@@ -322,56 +322,6 @@ export default class MyAmazingPlugin {
 ```
 
 The bundler includes typings/autocomplete for the `styles` module, CSS modules, and stylesheets. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
-
-# [ZeresPluginLibrary](https://github.com/rauenzi/BDPluginLibrary) Support
-
-**_(Note: Developers are advised to start moving away from using ZLibrary. Since much of its functionality is being brought over to BdApi, and the things that are missing (settings, changelogs, etc.) are planned to be added relatively soon, it is recommended to use BdApi instead.)_**
-
-The bundler can easily bundle plugins that use Zlibrary. All you need to do is set `zlibrary` to true in your plugin's `plugin.json` file:
-
-```jsonc
-// src/plugin.json
-
-{
-	"name": "MyAmazingPlugin",
-	"author": "Neodymium",
-	"description": "A plugin that does absolutely nothing",
-	"version": "1.0.0",
-	"zlibrary": true
-}
-```
-
-For more in-depth ZeresPluginLibrary configuration, you can also set the `zlibrary` property to an object. See [here](Configuration#zlibrary) for more info.
-
-## Usage
-
-Using the library in your plugin itself is very simple as well, just import the library from `zlibrary` and the base Plugin class from `zlibrary/plugin` and use them as you would normally.
-
-```js
-// src/index.js
-
-import Plugin from "zlibrary/plugin";
-import { DiscordModules } from "zlibrary";
-
-export default class MyAmazingPlugin extends Plugin {
-	onStart() {
-		const { UserStore } = DiscordModules;
-		console.log(UserStore.getCurrentUser());
-	}
-
-	onStop() {
-		console.log("Plugin stopped");
-	}
-}
-```
-
-## Warnings
-
-When bundling, BundleBD will warn you if you import the library without setting the config option to true, which would prevent your plugin from working properly.
-
-## Typings
-
-BundleBD includes typings/autocomplete for ZLibrary. If they are not being detected in Typescript, see [here](FAQ#2-why-are-typingsautocomplete-not-working).
 
 # Other File Types
 

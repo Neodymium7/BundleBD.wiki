@@ -10,7 +10,6 @@
 -   [Using JSX](Getting-Started#using-jsx)
 -   [Using BdApi](Getting-Started#using-bdapi)
 -   [Using Stylesheets](Getting-Started#using-stylesheets)
--   [ZeresPluginLibrary Support](Getting-Started#zerespluginlibrary-support)
 -   [Other File Types](Getting-Started#other-file-types)
 
 ### [Command Options](Command-Options)
@@ -18,7 +17,6 @@
 -   [input](Command-Options#input)
 -   [output](Command-Options#output)
 -   [bd-path](Command-Options#bd-path)
--   [module-comments](Command-Options#module-comments)
 -   [dev](Command-Options#dev)
 -   [plugin](Command-Options#plugin)
 -   [version](Command-Options#version)
@@ -32,7 +30,6 @@
 
 ### [Miscellaneous](Miscellaneous)
 
--   [meta](Miscellaneous#meta)
 -   [styles](Miscellaneous#styles)
 
 ### [FAQ](FAQ)
